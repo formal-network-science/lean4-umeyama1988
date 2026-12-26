@@ -32,7 +32,9 @@ theorem theorem3 (hC : IsEigendecomposition C WC γ) (hD : IsEigendecomposition 
     fun _ hT => hC.le_norm_conj_sub_sq hD hT⟩
 
 /-- **The minimizers of Theorem 3** (`thm:3-minimizers`): the unitary matrices that attain the minimum
-are the matrices `W_D S W_C*`. The paper says that these attain it, and not that they are the only ones. -/
+are the matrices `W_D S W_C*`. The paper says that these attain it, and not that they are the only ones.
+
+Departure from the paper: that of `equation11`. -/
 theorem theorem3_minimizers (hC : IsEigendecomposition C WC γ) (hD : IsEigendecomposition D WD δ)
     {T : Matrix (Fin n) (Fin n) ℂ} (hT : T ∈ unitaryGroup (Fin n) ℂ) :
     (∀ R ∈ unitaryGroup (Fin n) ℂ, ‖T * C * Tᴴ - D‖ ^ 2 ≤ ‖R * C * Rᴴ - D‖ ^ 2) ↔
@@ -91,7 +93,9 @@ theorem directed_isomorphic (hG : IsEigendecomposition G.hermitian WG γ)
   rw [matrixCriterion_eq_zero_iff_conj, ← conjTranspose_permutationMatrix] at hΦ
   exact hG.equation16 hH (permutationMatrix_mem_unitaryGroup Φ) hΦ
 
-/-- **When the method is correct** (`sec4:method`), for directed graphs. -/
+/-- **When the method is correct** (`sec4:method`), for directed graphs.
+
+Departure from the paper: that of `method_correct`. -/
 theorem directed_method_correct (hG : IsEigendecomposition G.hermitian WG γ)
     (hH : IsEigendecomposition H.hermitian WH δ) (hiso : Isomorphic G H) :
     (∀ Φ, IsMethodOutput WG WH Φ → IsOptimum G H Φ) ↔
@@ -104,7 +108,9 @@ theorem directed_method_correct (hG : IsEigendecomposition G.hermitian WG γ)
   simp only [← criterion_eq_matrixCriterion_hermitian, criterion_eq_zero_iff]
   rfl
 
-/-- **Nearly isomorphic graphs** (`sec4:nearly`), for directed graphs. -/
+/-- **Nearly isomorphic graphs** (`sec4:nearly`), for directed graphs.
+
+Departure from the paper: that of `nearly_isomorphic`. -/
 theorem directed_nearly_isomorphic (hG : IsEigendecomposition G.hermitian WG γ)
     (hrows : ∀ σ : Equiv.Perm (Fin n), (∀ i k, absMatrix WG (σ i) k = absMatrix WG i k) →
       ∀ i j, G.weight (σ i) (σ j) = G.weight i j) :

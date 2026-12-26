@@ -46,7 +46,10 @@ theorem theorem2 (hA : IsEigendecomposition A UA α) (hB : IsEigendecomposition 
 
 /-- **Equation (11)** (`eq:11`): the orthogonal matrices that minimize `‖Q A Qᵀ - B‖²` are the matrices
 `U_B S U_Aᵀ`, where `S` is a diagonal matrix of signs. The paper gets from Theorem 2 that these matrices
-minimize it; that there are no others is `IsEigendecomposition.exists_eq_of_norm_conj_sub_sq_le`. -/
+minimize it; that there are no others is `IsEigendecomposition.exists_eq_of_norm_conj_sub_sq_le`.
+
+Departure from the paper: the paper does not show that there are no others. The proof is by the case of
+equality for doubly stochastic matrices. -/
 theorem equation11 (hA : IsEigendecomposition A UA α) (hB : IsEigendecomposition B UB β)
     {Q : Matrix (Fin n) (Fin n) ℝ} (hQ : Q ∈ orthogonalGroup (Fin n) ℝ) :
     (∀ R ∈ orthogonalGroup (Fin n) ℝ, ‖Q * A * Qᵀ - B‖ ^ 2 ≤ ‖R * A * Rᵀ - B‖ ^ 2) ↔
@@ -82,7 +85,11 @@ theorem isomorphic (hG : IsEigendecomposition G.adjacency UG α)
 /-- **When the method is correct** (`sec3:method`): for isomorphic graphs, every permutation matrix
 that maximizes the trace is an optimum matching if and only if every permutation of the nodes of `G`
 that preserves the rows of `Ū_G` is an automorphism of `G`. The paper states the conclusion without the
-condition, which `path_counterexample` refutes. -/
+condition, which `path_counterexample` refutes.
+
+Departure from the paper: the paper concludes that a matrix that maximizes the trace is optimum from the
+fact that the matrix of an isomorphism maximizes it, which does not follow. The proof is by the case of
+equality in Equation (22): the trace is `n` if and only if corresponding rows are equal. -/
 theorem method_correct (hG : IsEigendecomposition G.adjacency UG α)
     (hH : IsEigendecomposition H.adjacency UH β) (hiso : Isomorphic G H) :
     (∀ Φ, IsMethodOutput UG UH Φ → IsOptimum G H Φ) ↔
@@ -97,7 +104,11 @@ theorem method_correct (hG : IsEigendecomposition G.adjacency UG α)
 
 /-- **Nearly isomorphic graphs** (`sec3:nearly`), under the condition of `method_correct`: when a
 matching `Φ` has a criterion below a bound that depends on `G` only, `Φ` is optimum, and the matchings
-that the method can return are the optimum ones. -/
+that the method can return are the optimum ones.
+
+Departure from the paper: the paper gives no argument ("it can be expected"). The proof is by the
+continuity of the eigenvalues and the eigenvectors, from the residual and the gap between the
+eigenvalues. -/
 theorem nearly_isomorphic (hG : IsEigendecomposition G.adjacency UG α)
     (hrows : ∀ σ : Equiv.Perm (Fin n), (∀ i k, absMatrix UG (σ i) k = absMatrix UG i k) →
       ∀ i j, G.weight (σ i) (σ j) = G.weight i j) :

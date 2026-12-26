@@ -23,7 +23,9 @@ variable {n : ℕ} {𝕜 : Type*} [RCLike 𝕜] {A B UA UB Q : Matrix (Fin n) (F
 namespace IsEigendecomposition
 
 /-- If `Q A Q* = B`, then `A` and `B` have the same eigenvalues, since they have the same
-characteristic polynomial. -/
+characteristic polynomial.
+
+Departure from the paper: the paper uses this for Equation (15), and does not mention it. -/
 theorem eq_of_conj_eq (hA : IsEigendecomposition A UA α) (hB : IsEigendecomposition B UB β)
     (hQ : Q ∈ unitaryGroup (Fin n) 𝕜) (h : Q * A * Qᴴ = B) : α = β := by
   have h1 := (hA.conj hQ).charpoly_eq

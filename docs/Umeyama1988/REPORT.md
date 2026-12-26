@@ -58,7 +58,7 @@ only the Hermitian case is used and proved.
 | --- | --- | --- |
 | Permutation matrices are orthogonal | p. 696 | [`permutationMatrix_mem_unitaryGroup`](../../Umeyama1988/PermutationMatrix.lean#L38) |
 | The Euclidean norm is invariant under orthogonal matrices | p. 697, after (10) | [`frobenius_norm_unitary_mul`](../../Umeyama1988/Basic/Matrix/Unitary.lean#L48), [`frobenius_norm_mul_unitary`](../../Umeyama1988/Basic/Matrix/Unitary.lean#L55) |
-| A unit eigenvector of a simple eigenvalue is determined up to its sign | p. 697, (15) | in the proof of [`IsEigendecomposition.equation15`](../../Umeyama1988/Spectral/Isomorphic.lean#L48) |
+| A unit eigenvector of a simple eigenvalue is determined up to its sign | p. 697, (15) | in the proof of [`IsEigendecomposition.equation15`](../../Umeyama1988/Spectral/Isomorphic.lean#L50) |
 | Every matrix is in one way the sum of a symmetric and a skew-symmetric matrix | p. 699, (33) to (36) | [`equation33`](../../Umeyama1988/Section4/Criterion.lean#L21) |
 | The variance of the uniform distribution on `[-ε, ε]` is `ε² / 3` | p. 701 | [`integral_sq_of_isUniform`](../../Umeyama1988/Section5.lean#L21) |
 
@@ -78,9 +78,9 @@ of the graph isomorphism problem, [7] fuzzy graphs.
 
 Of matrices with multiple eigenvalues, the paper says: "this can be overcome by perturbing them. Small perturbations will
 not effect the result of matching." The first sentence is true: arbitrarily small changes of the weights of the arcs make
-the eigenvalues distinct ([`multiple_eigenvalues`](../../Umeyama1988/Section3/Undirected.lean#L115), and [`directed_multiple_eigenvalues`](../../Umeyama1988/Section4/Directed.lean#L52) for the matrix `E_G` of a directed
+the eigenvalues distinct ([`multiple_eigenvalues`](../../Umeyama1988/Section3/Undirected.lean#L126), and [`directed_multiple_eigenvalues`](../../Umeyama1988/Section4/Directed.lean#L54) for the matrix `E_G` of a directed
 graph). The second is true of the optimum in one direction: a matching that is optimum after a small enough change of the
-weights is optimum before it ([`small_perturbations`](../../Umeyama1988/Section3/Undirected.lean#L145)). The converse fails, since a change can break a tie: a matching that is optimum
+weights is optimum before it ([`small_perturbations`](../../Umeyama1988/Section3/Undirected.lean#L156)). The converse fails, since a change can break a tie: a matching that is optimum
 before it need not be optimum after it.
 
 The second sentence is false of the matching that the method returns. Let `G` be the cycle on four nodes and `H = G`.
@@ -92,22 +92,22 @@ reason is that of E4: the perturbed graph does not satisfy the condition stated 
 ### E2. The minimizers of `J` over the orthogonal matrices (p. 697)
 
 "The orthogonal matrices which minimize `J(Q)` in (3) are given from Theorem 2 by" Equation (11), `Q = U_H S U_Gᵀ`. Theorem 2
-says that these matrices attain the minimum. That no other matrix does is not shown. It is true ([`equation11`](../../Umeyama1988/Section3/Undirected.lean#L50)): by the
+says that these matrices attain the minimum. That no other matrix does is not shown. It is true ([`equation11`](../../Umeyama1988/Section3/Undirected.lean#L53)): by the
 proof of Hoffman and Wielandt's theorem, a minimizer gives a doubly stochastic matrix that minimizes a linear function,
 and since the eigenvalues are distinct, the identity is the only one. The same holds for Theorem 3
-([`theorem3_minimizers`](../../Umeyama1988/Section4/Directed.lean#L36)), for which the paper makes no such claim. The rest of the paper does not depend on it.
+([`theorem3_minimizers`](../../Umeyama1988/Section4/Directed.lean#L38)), for which the paper makes no such claim. The rest of the paper does not depend on it.
 
 ### E3. The eigenvalues of isomorphic graphs (p. 697)
 
 Equation (15), `P U_G = U_H S`, is deduced from `P U_G Λ_G U_Gᵀ Pᵀ = U_H Λ_H U_Hᵀ` because eigenvectors are determined up to
 their sign. This needs `Λ_G = Λ_H`, which the paper does not mention. It holds since both matrices have the same
-characteristic polynomial and their eigenvalues are in the same order ([`IsEigendecomposition.eq_of_conj_eq`](../../Umeyama1988/Spectral/Isomorphic.lean#L27)).
+characteristic polynomial and their eigenvalues are in the same order ([`IsEigendecomposition.eq_of_conj_eq`](../../Umeyama1988/Spectral/Isomorphic.lean#L29)).
 
 ### E4. The conclusion for isomorphic graphs (p. 698 and p. 699)
 
 After Equation (24): "This means that `P̂` maximizes `tr(Pᵀ Ū_H Ū_Gᵀ)` […]. Therefore, when `G` and `H` are isomorphic, the
 optimum permutation matrix can be obtained as a permutation matrix `P` which maximizes `tr(Pᵀ Ū_H Ū_Gᵀ)`." Here
-`P̂` is the matrix of an isomorphism, and `P` any permutation matrix. The first sentence is right: `P̂` maximizes the trace, with the value `n` ([`isomorphic`](../../Umeyama1988/Section3/Undirected.lean#L69)). The conclusion
+`P̂` is the matrix of an isomorphism, and `P` any permutation matrix. The first sentence is right: `P̂` maximizes the trace, with the value `n` ([`isomorphic`](../../Umeyama1988/Section3/Undirected.lean#L72)). The conclusion
 does not follow, because other permutation matrices can also have the trace `n`, and the Hungarian method may return
 any of them.
 
@@ -119,7 +119,7 @@ automorphism, and its criterion is `8`. For directed graphs, the directed cycle 
 three of the six are not optimum, with `J = 6`.
 
 The conclusion holds exactly when every permutation of the nodes of `G` that preserves the rows of `Ū_G` is an automorphism
-of `G` ([`method_correct`](../../Umeyama1988/Section3/Undirected.lean#L86), and [`directed_method_correct`](../../Umeyama1988/Section4/Directed.lean#L95) for the matrix `W̄_G`). For this, it is enough that the rows of
+of `G` ([`method_correct`](../../Umeyama1988/Section3/Undirected.lean#L93), and [`directed_method_correct`](../../Umeyama1988/Section4/Directed.lean#L99) for the matrix `W̄_G`). For this, it is enough that the rows of
 `Ū_G` are distinct. The condition depends on `G` only, and not on the choice of the signs of the eigenvectors.
 
 It can be read without eigenvectors. When the eigenvalues are distinct, two rows `i` and `j` of `Ū_G` are equal if and only
@@ -150,7 +150,7 @@ formalized.)
 The abstract says that "a matching close to the optimum one can be found efficiently when the graphs are sufficiently close
 to each other", and Section III that "it can be expected that the permutation matrix `P` which maximizes `tr(Pᵀ Ū_H Ū_Gᵀ)` will
 be very close to the optimum permutation matrix when `G` and `H` are nearly isomorphic". By E4 this can fail even for
-`H = G`. Under the condition of E4 it is true in a strong form ([`nearly_isomorphic`](../../Umeyama1988/Section3/Undirected.lean#L101), [`directed_nearly_isomorphic`](../../Umeyama1988/Section4/Directed.lean#L108)): there
+`H = G`. Under the condition of E4 it is true in a strong form ([`nearly_isomorphic`](../../Umeyama1988/Section3/Undirected.lean#L112), [`directed_nearly_isomorphic`](../../Umeyama1988/Section4/Directed.lean#L114)): there
 is an `ε > 0`, which depends on `G` only, such that if some matching has a criterion less than `ε`, then it is optimum, and
 the matchings that the method can return are the optimum ones. The value of `ε` is not made explicit.
 
@@ -193,9 +193,9 @@ weights. Equation (58) is stated for matrices ([`equation58`](../../Umeyama1988/
 
 | Where | Missing hypothesis | Counterexample without it | In the formalization |
 | --- | --- | --- | --- |
-| p. 698, isomorphic graphs | every permutation of the nodes that preserves the rows of `Ū_G` is an automorphism of `G` (E4) | the path on four nodes, [`path_counterexample`](../../Umeyama1988/Section3/Counterexamples.lean#L31) | [`method_correct`](../../Umeyama1988/Section3/Undirected.lean#L86): the condition is equivalent to the conclusion |
-| p. 699, isomorphic directed graphs | the same for `W̄_G` (E4) | the directed cycle on three nodes, [`directedCycle_counterexample`](../../Umeyama1988/Section4/Counterexample.lean#L38) | [`directed_method_correct`](../../Umeyama1988/Section4/Directed.lean#L95) |
-| abstract, pp. 698 and 699, nearly isomorphic graphs | the same (E5) | the same, with `H = G` | the hypothesis `hrows` of [`nearly_isomorphic`](../../Umeyama1988/Section3/Undirected.lean#L101) and [`directed_nearly_isomorphic`](../../Umeyama1988/Section4/Directed.lean#L108) |
+| p. 698, isomorphic graphs | every permutation of the nodes that preserves the rows of `Ū_G` is an automorphism of `G` (E4) | the path on four nodes, [`path_counterexample`](../../Umeyama1988/Section3/Counterexamples.lean#L31) | [`method_correct`](../../Umeyama1988/Section3/Undirected.lean#L93): the condition is equivalent to the conclusion |
+| p. 699, isomorphic directed graphs | the same for `W̄_G` (E4) | the directed cycle on three nodes, [`directedCycle_counterexample`](../../Umeyama1988/Section4/Counterexample.lean#L38) | [`directed_method_correct`](../../Umeyama1988/Section4/Directed.lean#L99) |
+| abstract, pp. 698 and 699, nearly isomorphic graphs | the same (E5) | the same, with `H = G` | the hypothesis `hrows` of [`nearly_isomorphic`](../../Umeyama1988/Section3/Undirected.lean#L112) and [`directed_nearly_isomorphic`](../../Umeyama1988/Section4/Directed.lean#L114) |
 
 ## 5. Redundant hypotheses
 
@@ -234,25 +234,25 @@ Distinct eigenvalues are needed for Equation (11): for `A = B = I` every orthogo
 - In Equation (58), the supposition "that the optimum matching is not affected by adding noise" is that the shuffle is almost
   surely an optimum matching.
 
-The statements that correct the paper are [`method_correct`](../../Umeyama1988/Section3/Undirected.lean#L86) and [`directed_method_correct`](../../Umeyama1988/Section4/Directed.lean#L95) (E4), [`nearly_isomorphic`](../../Umeyama1988/Section3/Undirected.lean#L101) and
-[`directed_nearly_isomorphic`](../../Umeyama1988/Section4/Directed.lean#L108) (E5), [`components_counterexample`](../../Umeyama1988/Section4/Counterexample.lean#L96) (E6), [`hermitianCriterion_eq`](../../Umeyama1988/Section4/Criterion.lean#L79) (E7), and [`equation23`](../../Umeyama1988/Spectral/Isomorphic.lean#L135), [`equation24`](../../Umeyama1988/Spectral/Isomorphic.lean#L147) and
+The statements that correct the paper are [`method_correct`](../../Umeyama1988/Section3/Undirected.lean#L93) and [`directed_method_correct`](../../Umeyama1988/Section4/Directed.lean#L99) (E4), [`nearly_isomorphic`](../../Umeyama1988/Section3/Undirected.lean#L112) and
+[`directed_nearly_isomorphic`](../../Umeyama1988/Section4/Directed.lean#L114) (E5), [`components_counterexample`](../../Umeyama1988/Section4/Counterexample.lean#L96) (E6), [`hermitianCriterion_eq`](../../Umeyama1988/Section4/Criterion.lean#L79) (E7), and [`equation23`](../../Umeyama1988/Spectral/Isomorphic.lean#L137), [`equation24`](../../Umeyama1988/Spectral/Isomorphic.lean#L149) and
 [`equation27`](../../Umeyama1988/Section3/Example.lean#L85) (E9).
 
 ## 7. Departures from the paper's proofs
 
 | Result | The paper's argument | The formalization's | Why it is necessary | E-item |
 | --- | --- | --- | --- | --- |
-| The method for isomorphic graphs, [`method_correct`](../../Umeyama1988/Section3/Undirected.lean#L86) and [`directed_method_correct`](../../Umeyama1988/Section4/Directed.lean#L95) | since the matrix of an isomorphism maximizes the trace, a matrix that maximizes it is optimum | the case of equality in (22): the trace is `n` if and only if corresponding rows of `Ū_G` and `Ū_H` are equal | the argument is wrong, and the conclusion false | E4 |
-| Nearly isomorphic graphs, [`nearly_isomorphic`](../../Umeyama1988/Section3/Undirected.lean#L101) and [`directed_nearly_isomorphic`](../../Umeyama1988/Section4/Directed.lean#L108) | none ("it can be expected") | eigenvalues and eigenvectors depend continuously on the matrix, by an estimate from the residual and the gap between the eigenvalues; there are finitely many permutations | the paper gives no argument | E5 |
-| Equation (11), [`equation11`](../../Umeyama1988/Section3/Undirected.lean#L50) | "given from Theorem 2" | the case of equality for doubly stochastic matrices | a gap | E2 |
-| Equation (15), [`IsEigendecomposition.eq_of_conj_eq`](../../Umeyama1988/Spectral/Isomorphic.lean#L27) | `Λ_G = Λ_H` is used without a word | the two matrices have the same characteristic polynomial, and their eigenvalues are in the same order | a gap | E3 |
+| The method for isomorphic graphs, [`method_correct`](../../Umeyama1988/Section3/Undirected.lean#L93) and [`directed_method_correct`](../../Umeyama1988/Section4/Directed.lean#L99) | since the matrix of an isomorphism maximizes the trace, a matrix that maximizes it is optimum | the case of equality in (22): the trace is `n` if and only if corresponding rows of `Ū_G` and `Ū_H` are equal | the argument is wrong, and the conclusion false | E4 |
+| Nearly isomorphic graphs, [`nearly_isomorphic`](../../Umeyama1988/Section3/Undirected.lean#L112) and [`directed_nearly_isomorphic`](../../Umeyama1988/Section4/Directed.lean#L114) | none ("it can be expected") | eigenvalues and eigenvectors depend continuously on the matrix, by an estimate from the residual and the gap between the eigenvalues; there are finitely many permutations | the paper gives no argument | E5 |
+| Equation (11), and the minimizers of Theorem 3, [`equation11`](../../Umeyama1988/Section3/Undirected.lean#L53) | "given from Theorem 2" | the case of equality for doubly stochastic matrices | a gap | E2 |
+| Equation (15), [`IsEigendecomposition.eq_of_conj_eq`](../../Umeyama1988/Spectral/Isomorphic.lean#L29) | `Λ_G = Λ_H` is used without a word | the two matrices have the same characteristic polynomial, and their eigenvalues are in the same order | a gap | E3 |
 
 The formalization also gives arguments for true claims that the paper states without one:
 
-- that the eigenvalues become distinct after a perturbation ([`multiple_eigenvalues`](../../Umeyama1988/Section3/Undirected.lean#L115)): the first node of a path is a cyclic vector of its
+- that the eigenvalues become distinct after a perturbation ([`multiple_eigenvalues`](../../Umeyama1988/Section3/Undirected.lean#L126)): the first node of a path is a cyclic vector of its
   adjacency matrix, so that `A + t C`, where `C` is the adjacency matrix of the path on the nodes, has distinct eigenvalues
   for all but finitely many `t`;
-- that a matching optimum after a small change was optimum before it ([`small_perturbations`](../../Umeyama1988/Section3/Undirected.lean#L145)): the criterion is continuous, and there
+- that a matching optimum after a small change was optimum before it ([`small_perturbations`](../../Umeyama1988/Section3/Undirected.lean#L156)): the criterion is continuous, and there
   are finitely many matchings;
 - that hill climbing ends ([`hill_climbing`](../../Umeyama1988/Section5.lean#L93)): the criterion decreases, and there are finitely many matchings.
 
@@ -268,8 +268,8 @@ The results that use a result from prior work are listed here. All the others de
 | Theorem 1 | [`theorem1`](../../Umeyama1988/Spectral/Minimum.lean#L26) | [`External.HoffmanWielandt1953.sum_sub_sq_le`](../../Umeyama1988/External/HoffmanWielandt1953/Hermitian.lean#L40) |
 | Equation (9) | [`IsEigendecomposition.le_norm_conj_sub_sq`](../../Umeyama1988/Spectral/Minimum.lean#L103) | [`External.HoffmanWielandt1953.sum_sub_sq_le`](../../Umeyama1988/External/HoffmanWielandt1953/Hermitian.lean#L40) |
 | Theorem 2 | [`theorem2`](../../Umeyama1988/Section3/Undirected.lean#L33) | [`External.HoffmanWielandt1953.sum_sub_sq_le`](../../Umeyama1988/External/HoffmanWielandt1953/Hermitian.lean#L40) |
-| Equation (11) | [`equation11`](../../Umeyama1988/Section3/Undirected.lean#L50) | [`External.HoffmanWielandt1953.sum_sub_sq_le`](../../Umeyama1988/External/HoffmanWielandt1953/Hermitian.lean#L40) |
-| Theorem 3 | [`theorem3`](../../Umeyama1988/Section4/Directed.lean#L26), [`theorem3_minimizers`](../../Umeyama1988/Section4/Directed.lean#L36) | [`External.HoffmanWielandt1953.sum_sub_sq_le`](../../Umeyama1988/External/HoffmanWielandt1953/Hermitian.lean#L40) |
+| Equation (11) | [`equation11`](../../Umeyama1988/Section3/Undirected.lean#L53) | [`External.HoffmanWielandt1953.sum_sub_sq_le`](../../Umeyama1988/External/HoffmanWielandt1953/Hermitian.lean#L40) |
+| Theorem 3 | [`theorem3`](../../Umeyama1988/Section4/Directed.lean#L26), [`theorem3_minimizers`](../../Umeyama1988/Section4/Directed.lean#L38) | [`External.HoffmanWielandt1953.sum_sub_sq_le`](../../Umeyama1988/External/HoffmanWielandt1953/Hermitian.lean#L40) |
 | p. 698, the running time | [`method_running_time`](../../Umeyama1988/Section3/Hungarian.lean#L21) | [`External.PapadimitriouSteiglitz1982.hungarian`](../../Umeyama1988/External/PapadimitriouSteiglitz1982/Basic.lean#L54) |
 
 The other claims of the paper and their Lean names:
@@ -278,15 +278,15 @@ The other claims of the paper and their Lean names:
 | --- | --- |
 | Equations (1), (3), (4) | [`equation1`](../../Umeyama1988/Section2.lean#L22), [`criterion_eq`](../../Umeyama1988/Section2.lean#L30), [`equation4`](../../Umeyama1988/Section2.lean#L46) |
 | pp. 695 and 696: the graph isomorphism problem; weights on the nodes | [`isomorphic_ofSimpleGraph_iff`](../../Umeyama1988/Section2.lean#L70), [`criterion_eq_arcs_add_nodes`](../../Umeyama1988/Section2.lean#L89) |
-| p. 696: permutation matrices are orthogonal; multiple eigenvalues; small perturbations | [`permutationMatrix_mem_unitaryGroup`](../../Umeyama1988/PermutationMatrix.lean#L38), [`multiple_eigenvalues`](../../Umeyama1988/Section3/Undirected.lean#L115), [`small_perturbations`](../../Umeyama1988/Section3/Undirected.lean#L145), [`perturbation_counterexample`](../../Umeyama1988/Section3/Counterexamples.lean#L106) |
-| Equations (10), (15), (16) | [`IsEigendecomposition.norm_minimizer_conj_sub_sq`](../../Umeyama1988/Spectral/Minimum.lean#L116), [`IsEigendecomposition.equation15`](../../Umeyama1988/Spectral/Isomorphic.lean#L48), [`IsEigendecomposition.equation16`](../../Umeyama1988/Spectral/Isomorphic.lean#L86) |
-| Equations (18) to (24) | [`equation18`](../../Umeyama1988/Spectral/Isomorphic.lean#L96), [`equation20`](../../Umeyama1988/Spectral/Isomorphic.lean#L107), [`equation21`](../../Umeyama1988/Spectral/Isomorphic.lean#L116), [`equation22`](../../Umeyama1988/Spectral/Isomorphic.lean#L126), [`equation23`](../../Umeyama1988/Spectral/Isomorphic.lean#L135), [`equation24`](../../Umeyama1988/Spectral/Isomorphic.lean#L147) |
-| p. 698: the matrix of an isomorphism maximizes the trace | [`isMethodOutput_of_eq_zero`](../../Umeyama1988/Spectral/Isomorphic.lean#L157), [`isomorphic`](../../Umeyama1988/Section3/Undirected.lean#L69) |
-| p. 698: the method; nearly isomorphic graphs; the assignment problem | [`path_counterexample`](../../Umeyama1988/Section3/Counterexamples.lean#L31), [`method_correct`](../../Umeyama1988/Section3/Undirected.lean#L86), [`nearly_isomorphic`](../../Umeyama1988/Section3/Undirected.lean#L101), [`assignment`](../../Umeyama1988/PermutationMatrix.lean#L104) |
+| p. 696: permutation matrices are orthogonal; multiple eigenvalues; small perturbations | [`permutationMatrix_mem_unitaryGroup`](../../Umeyama1988/PermutationMatrix.lean#L38), [`multiple_eigenvalues`](../../Umeyama1988/Section3/Undirected.lean#L126), [`small_perturbations`](../../Umeyama1988/Section3/Undirected.lean#L156), [`perturbation_counterexample`](../../Umeyama1988/Section3/Counterexamples.lean#L106) |
+| Equations (10), (15), (16) | [`IsEigendecomposition.norm_minimizer_conj_sub_sq`](../../Umeyama1988/Spectral/Minimum.lean#L116), [`IsEigendecomposition.equation15`](../../Umeyama1988/Spectral/Isomorphic.lean#L50), [`IsEigendecomposition.equation16`](../../Umeyama1988/Spectral/Isomorphic.lean#L88) |
+| Equations (18) to (24) | [`equation18`](../../Umeyama1988/Spectral/Isomorphic.lean#L98), [`equation20`](../../Umeyama1988/Spectral/Isomorphic.lean#L109), [`equation21`](../../Umeyama1988/Spectral/Isomorphic.lean#L118), [`equation22`](../../Umeyama1988/Spectral/Isomorphic.lean#L128), [`equation23`](../../Umeyama1988/Spectral/Isomorphic.lean#L137), [`equation24`](../../Umeyama1988/Spectral/Isomorphic.lean#L149) |
+| p. 698: the matrix of an isomorphism maximizes the trace | [`isMethodOutput_of_eq_zero`](../../Umeyama1988/Spectral/Isomorphic.lean#L159), [`isomorphic`](../../Umeyama1988/Section3/Undirected.lean#L72) |
+| p. 698: the method; nearly isomorphic graphs; the assignment problem | [`path_counterexample`](../../Umeyama1988/Section3/Counterexamples.lean#L31), [`method_correct`](../../Umeyama1988/Section3/Undirected.lean#L93), [`nearly_isomorphic`](../../Umeyama1988/Section3/Undirected.lean#L112), [`assignment`](../../Umeyama1988/PermutationMatrix.lean#L104) |
 | Section III-B | [`equation27`](../../Umeyama1988/Section3/Example.lean#L85), [`equation28`](../../Umeyama1988/Section3/Example.lean#L93), [`equation29`](../../Umeyama1988/Section3/Example.lean#L127), [`equation30`](../../Umeyama1988/Section3/Example.lean#L138), [`equation31`](../../Umeyama1988/Section3/Example.lean#L159), [`equation32`](../../Umeyama1988/Section3/Example.lean#L173), [`example_undirected`](../../Umeyama1988/Section3/Example.lean#L181) |
 | Equations (33) to (40), (42) | [`equation33`](../../Umeyama1988/Section4/Criterion.lean#L21), [`isHermitian_hermitian`](../../Umeyama1988/Section4/Criterion.lean#L40), [`equation42`](../../Umeyama1988/Section4/Criterion.lean#L61) |
-| p. 699: the two components; the two criteria; multiple eigenvalues | [`components_counterexample`](../../Umeyama1988/Section4/Counterexample.lean#L96), [`hermitianCriterion_eq`](../../Umeyama1988/Section4/Criterion.lean#L79), [`directed_multiple_eigenvalues`](../../Umeyama1988/Section4/Directed.lean#L52) |
-| p. 699: the method for directed graphs | [`directed_isomorphic`](../../Umeyama1988/Section4/Directed.lean#L84), [`directedCycle_counterexample`](../../Umeyama1988/Section4/Counterexample.lean#L38), [`directed_method_correct`](../../Umeyama1988/Section4/Directed.lean#L95), [`directed_nearly_isomorphic`](../../Umeyama1988/Section4/Directed.lean#L108) |
+| p. 699: the two components; the two criteria; multiple eigenvalues | [`components_counterexample`](../../Umeyama1988/Section4/Counterexample.lean#L96), [`hermitianCriterion_eq`](../../Umeyama1988/Section4/Criterion.lean#L79), [`directed_multiple_eigenvalues`](../../Umeyama1988/Section4/Directed.lean#L54) |
+| p. 699: the method for directed graphs | [`directed_isomorphic`](../../Umeyama1988/Section4/Directed.lean#L86), [`directedCycle_counterexample`](../../Umeyama1988/Section4/Counterexample.lean#L38), [`directed_method_correct`](../../Umeyama1988/Section4/Directed.lean#L99), [`directed_nearly_isomorphic`](../../Umeyama1988/Section4/Directed.lean#L114) |
 | Section IV-B | [`equation50`](../../Umeyama1988/Section4/Example.lean#L39), [`equation51`](../../Umeyama1988/Section4/Example.lean#L49), [`equation52`](../../Umeyama1988/Section4/Example.lean#L154), [`equation53`](../../Umeyama1988/Section4/Example.lean#L165), [`equation54`](../../Umeyama1988/Section4/Example.lean#L215), [`equation55`](../../Umeyama1988/Section4/Example.lean#L226), [`equation56`](../../Umeyama1988/Section4/Example.lean#L248), [`equation57`](../../Umeyama1988/Section4/Example.lean#L262), [`example_directed`](../../Umeyama1988/Section4/Example.lean#L270) |
 | Section V | [`equation58`](../../Umeyama1988/Section5.lean#L50), [`hill_climbing`](../../Umeyama1988/Section5.lean#L93) |
 
@@ -393,7 +393,7 @@ that there is none.
 
 ### Open directions
 
-- **An explicit bound for nearly isomorphic graphs.** [`nearly_isomorphic`](../../Umeyama1988/Section3/Undirected.lean#L101) gives an `ε` that depends on `G`. The proof bounds the change of the
+- **An explicit bound for nearly isomorphic graphs.** [`nearly_isomorphic`](../../Umeyama1988/Section3/Undirected.lean#L112) gives an `ε` that depends on `G`. The proof bounds the change of the
   eigenvectors by the residual over the gap between the eigenvalues, so that an explicit `ε` in terms of the least gap and of the least distance between different
   rows of `Ū_G` should follow. What stands in the way is to keep the constants small.
 - **Graphs of different sizes.** The paper leaves this open (p. 703). Relaxations that add variables or nodes treat it approximately (Gold and
