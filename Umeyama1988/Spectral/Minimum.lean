@@ -150,11 +150,11 @@ theorem exists_eq_of_norm_conj_sub_sq_le (hA : IsEigendecomposition A UA α)
     · subst hij; simp
     · rw [diagonal_apply_ne _ hij]
       have := hentry i j
-      rw [if_neg hij] at this
+      rw [ite_eq_right hij] at this
       simpa using this
   refine ⟨fun i => W i i, fun i => ?_, ?_⟩
   · have := hentry i i
-    rw [if_pos rfl] at this
+    rw [ite_eq_left rfl] at this
     exact (pow_eq_one_iff_of_nonneg (norm_nonneg _) two_ne_zero).1 this
   · rw [← hdiag, hW, ← Matrix.mul_assoc UB, hB.mul_conjTranspose, Matrix.one_mul, Matrix.mul_assoc,
       hA.mul_conjTranspose, Matrix.mul_one]

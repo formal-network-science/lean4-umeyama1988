@@ -33,7 +33,7 @@ theorem exists_sum_mul_eq_of_mem_doublyStochastic (hD : D ∈ doublyStochastic �
     intro i
     rw [Finset.sum_comm]
     refine Finset.sum_congr rfl fun σ _ => ?_
-    simp [mul_assoc]
+    simp
   simp_rw [this]
   exact Finset.sum_comm
 
