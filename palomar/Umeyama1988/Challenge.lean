@@ -25,16 +25,20 @@ For directed graphs it uses the Hermitian matrices `E = (A + Aᵀ)/2 + i (A - A�
 * `isomorphic` and `directed_isomorphic`: when `G` and `H` are isomorphic, the matrix `P` of an
   isomorphism is `U_H S U_Gᵀ` (`W_H S W_G*`) for a diagonal matrix `S` of numbers of absolute value `1`,
   and `P` maximizes the trace, with the value `n`.
-* The paper concludes that a matrix that maximizes the trace is an optimum matching when `G` and `H` are
-  isomorphic. This is false: `path_counterexample` (the path on four nodes, matched with itself) and
+* The paper: "Therefore, when `G` and `H` are isomorphic, the optimum permutation matrix can be obtained
+  as a permutation matrix `P` which maximizes `tr(Pᵀ Ū_H Ū_Gᵀ)`." The optimum is one of the matrices that
+  maximize the trace, but another of them, which the method can return, need not be optimum:
+  `path_counterexample` (the path on four nodes, matched with itself) and
   `directedCycle_counterexample` (the directed cycle on three nodes).
-* `method_correct` and `directed_method_correct` are the closest correct form: the conclusion holds
-  when no two rows of `Ū_G` are equal. `nearly_isomorphic` and `directed_nearly_isomorphic` make precise,
-  under the same condition, the paper's claim about graphs that are sufficiently close to each other.
-* `hermitianCriterion_eq`: the paper's criterion `J'` for directed graphs is `J`. The paper says that
+* `method_correct` and `directed_method_correct` say exactly when every matrix that maximizes the trace
+  is optimum: when every permutation of the nodes of `G` that preserves the rows of `Ū_G` is an
+  automorphism of `G`. `nearly_isomorphic` and `directed_nearly_isomorphic` make precise, under the same
+  condition, the paper's claim about graphs that are sufficiently close to each other.
+* `equation42` and `hermitianCriterion_eq`: the paper's criterion `J'` for directed graphs is the sum
+  of those of the symmetric and of the skew-symmetric components, and it is `J`. The paper says that
   the two have different minimizers in general.
-* `hungarian`: the assignment problem, of which the maximization of the trace is an instance, is
-  solved in time `O(n³)` by a program of a random-access machine with unit costs.
+* `assignment` and `hungarian`: the maximization of the trace is an instance of the assignment
+  problem, which a program of a random-access machine with unit costs solves in time `O(n³)`.
 * `example_undirected` and `example_directed` are the paper's two examples: the method returns the
   matching that the paper prints, and it is the only optimum one.
 
@@ -323,38 +327,50 @@ theorem isomorphic {G H : WeightedGraph n} {UG UH : Matrix (Fin n) (Fin n) ℝ} 
     matchingTrace UG UH Φ = n ∧ IsMethodOutput UG UH Φ := by
   sorry
 
-/-- The paper concludes from Equation (24) that, for isomorphic graphs, a permutation matrix that
-maximizes `tr(Pᵀ Ū_H Ū_Gᵀ)` is an optimum matching. This is false for a graph `G` without node weights
-whose weights are `0` and `1`, the path on four nodes, and `H = G`: its adjacency matrix has distinct
-eigenvalues, and a matching with `J = 8` maximizes the trace, whichever eigendecompositions are
-used. -/
+/-- The paper concludes from Equation (24) that, for isomorphic graphs, the optimum permutation matrix
+can be obtained as one that maximizes `tr(Pᵀ Ū_H Ū_Gᵀ)`. A matrix that maximizes the trace need not be
+optimum, for a graph `G` without node weights whose weights are `0` and `1`, the path on four nodes, and
+`H = G`: its adjacency matrix has distinct eigenvalues, and a matching with `J = 8` maximizes the
+trace, whichever eigendecompositions are used. -/
 theorem path_counterexample : ∃ G : WeightedGraph 4, G.IsUndirected ∧ G.ArcsOnly ∧
     (∀ i j, G.weight i j = 1 ↔ (i : ℕ) + 1 = j ∨ (j : ℕ) + 1 = i) ∧
     (∀ i j, G.weight i j = 0 ∨ G.weight i j = 1) ∧
     (∃ U α, IsEigendecomposition G.adjacency U α) ∧
-    ∃ Φ : Equiv.Perm (Fin 4), criterion G G Φ = 8 ∧
+    ∃ Φ : Equiv.Perm (Fin 4), criterion G G Φ = 8 ∧ ¬ IsOptimum G G Φ ∧
       ∀ U α U' α', IsEigendecomposition G.adjacency U α → IsEigendecomposition G.adjacency U' α' →
         IsMethodOutput U U' Φ := by
   sorry
 
-/-- The closest correct form of that conclusion: when no two rows of `Ū_G` are equal, the only
-permutation matrix that maximizes the trace is that of the isomorphism. -/
+/-- When the conclusion holds: for isomorphic graphs, every permutation matrix that maximizes the trace
+is an optimum matching if and only if every permutation of the nodes of `G` that preserves the rows of
+`Ū_G` is an automorphism of `G`. -/
 theorem method_correct {G H : WeightedGraph n} {UG UH : Matrix (Fin n) (Fin n) ℝ} {α β : Fin n → ℝ}
     (hG : IsEigendecomposition G.adjacency UG α) (hH : IsEigendecomposition H.adjacency UH β)
-    (hrows : ∀ i j, (∀ k, absMatrix UG i k = absMatrix UG j k) → i = j)
-    {Φ : Equiv.Perm (Fin n)} (hΦ : criterion G H Φ = 0) (Ψ : Equiv.Perm (Fin n)) :
-    IsMethodOutput UG UH Ψ ↔ Ψ = Φ := by
+    (hiso : Isomorphic G H) :
+    (∀ Φ, IsMethodOutput UG UH Φ → IsOptimum G H Φ) ↔
+      ∀ σ : Equiv.Perm (Fin n), (∀ i k, absMatrix UG (σ i) k = absMatrix UG i k) →
+        ∀ i j, G.weight (σ i) (σ j) = G.weight i j := by
   sorry
 
 /-- Nearly isomorphic graphs (Section III-A and the abstract), under the same condition: when a
-matching `Φ` has a criterion below a bound that depends on `G` only, `Φ` is the only optimum
-matching, and the method returns it. -/
+matching `Φ` has a criterion below a bound that depends on `G` only, `Φ` is optimum, and the matchings
+that the method can return are the optimum ones. -/
 theorem nearly_isomorphic {G : WeightedGraph n} {UG : Matrix (Fin n) (Fin n) ℝ} {α : Fin n → ℝ}
     (hG : IsEigendecomposition G.adjacency UG α)
-    (hrows : ∀ i j, (∀ k, absMatrix UG i k = absMatrix UG j k) → i = j) :
+    (hrows : ∀ σ : Equiv.Perm (Fin n), (∀ i k, absMatrix UG (σ i) k = absMatrix UG i k) →
+      ∀ i j, G.weight (σ i) (σ j) = G.weight i j) :
     ∃ ε > 0, ∀ (H : WeightedGraph n) (UH : Matrix (Fin n) (Fin n) ℝ) (β : Fin n → ℝ),
       IsEigendecomposition H.adjacency UH β → ∀ Φ, criterion G H Φ < ε →
-        ∀ Ψ, (IsMethodOutput UG UH Ψ ↔ Ψ = Φ) ∧ (IsOptimum G H Ψ ↔ Ψ = Φ) := by
+        IsOptimum G H Φ ∧ ∀ Ψ, IsMethodOutput UG UH Ψ ↔ IsOptimum G H Ψ := by
+  sorry
+
+/-- **Equation (42)**: `J'(P) = ‖P A_GS Pᵀ - A_HS‖² + ‖P A_GN Pᵀ - A_HN‖²`. -/
+theorem equation42 (G H : WeightedGraph n) (Φ : Equiv.Perm (Fin n)) :
+    hermitianCriterion G H Φ =
+      ‖permutationMatrix ℝ Φ * symmetricPart G.adjacency * (permutationMatrix ℝ Φ)ᵀ -
+        symmetricPart H.adjacency‖ ^ 2 +
+      ‖permutationMatrix ℝ Φ * skewPart G.adjacency * (permutationMatrix ℝ Φ)ᵀ -
+        skewPart H.adjacency‖ ^ 2 := by
   sorry
 
 /-- The criterion `J'` of Equation (41) is the criterion `J` of Equation (2). The paper says that a
@@ -380,30 +396,39 @@ theorem directedCycle_counterexample : ∃ G : WeightedGraph 3, G.ArcsOnly ∧
     (∃ W γ, IsEigendecomposition G.hermitian W γ) ∧
     (∀ W γ W' γ', IsEigendecomposition G.hermitian W γ → IsEigendecomposition G.hermitian W' γ' →
       ∀ Φ, IsMethodOutput W W' Φ) ∧
-    ∃ Φ : Equiv.Perm (Fin 3), criterion G G Φ = 6 := by
+    ∃ Φ : Equiv.Perm (Fin 3), criterion G G Φ = 6 ∧ ¬ IsOptimum G G Φ := by
   sorry
 
 /-- `method_correct` for directed graphs. -/
 theorem directed_method_correct {G H : WeightedGraph n} {WG WH : Matrix (Fin n) (Fin n) ℂ}
     {γ δ : Fin n → ℝ} (hG : IsEigendecomposition G.hermitian WG γ)
-    (hH : IsEigendecomposition H.hermitian WH δ)
-    (hrows : ∀ i j, (∀ k, absMatrix WG i k = absMatrix WG j k) → i = j)
-    {Φ : Equiv.Perm (Fin n)} (hΦ : criterion G H Φ = 0) (Ψ : Equiv.Perm (Fin n)) :
-    IsMethodOutput WG WH Ψ ↔ Ψ = Φ := by
+    (hH : IsEigendecomposition H.hermitian WH δ) (hiso : Isomorphic G H) :
+    (∀ Φ, IsMethodOutput WG WH Φ → IsOptimum G H Φ) ↔
+      ∀ σ : Equiv.Perm (Fin n), (∀ i k, absMatrix WG (σ i) k = absMatrix WG i k) →
+        ∀ i j, G.weight (σ i) (σ j) = G.weight i j := by
   sorry
 
 /-- `nearly_isomorphic` for directed graphs. -/
 theorem directed_nearly_isomorphic {G : WeightedGraph n} {WG : Matrix (Fin n) (Fin n) ℂ}
     {γ : Fin n → ℝ} (hG : IsEigendecomposition G.hermitian WG γ)
-    (hrows : ∀ i j, (∀ k, absMatrix WG i k = absMatrix WG j k) → i = j) :
+    (hrows : ∀ σ : Equiv.Perm (Fin n), (∀ i k, absMatrix WG (σ i) k = absMatrix WG i k) →
+      ∀ i j, G.weight (σ i) (σ j) = G.weight i j) :
     ∃ ε > 0, ∀ (H : WeightedGraph n) (WH : Matrix (Fin n) (Fin n) ℂ) (δ : Fin n → ℝ),
       IsEigendecomposition H.hermitian WH δ → ∀ Φ, criterion G H Φ < ε →
-        ∀ Ψ, (IsMethodOutput WG WH Ψ ↔ Ψ = Φ) ∧ (IsOptimum G H Ψ ↔ Ψ = Φ) := by
+        IsOptimum G H Φ ∧ ∀ Ψ, IsMethodOutput WG WH Ψ ↔ IsOptimum G H Ψ := by
   sorry
 
-/-- The assignment problem is solved by the Hungarian method in time `O(n³)` (Section III-A, from
-Papadimitriou and Steiglitz): a program, started on a memory that holds the matrix `x`, halts after at
-most `C n³` steps and leaves in the array `p` a permutation `σ` that maximizes `∑ᵢ x(i, σ(i))`. -/
+/-- The maximization of `tr(Pᵀ Ū_H Ū_Gᵀ)` over the permutation matrices is the assignment problem for
+the matrix `Ū_H Ū_Gᵀ` (Sections III-A and IV-A). The solution `σ = Φ⁻¹` sends the nodes of `H` to those
+of `G`, as the permutation `π` of Equation (17). -/
+theorem assignment {𝕜 : Type*} [RCLike 𝕜] (UG UH : Matrix (Fin n) (Fin n) 𝕜)
+    (Φ : Equiv.Perm (Fin n)) :
+    IsMethodOutput UG UH Φ ↔ IsMaximumAssignment (absMatrix UH * (absMatrix UG)ᵀ) Φ.symm := by
+  sorry
+
+/-- The assignment problem is solved in time `O(n³)` (Section III-A, from Papadimitriou and
+Steiglitz): a program, started on a memory that holds the matrix `x`, halts after at most `C n³` steps
+and leaves in the array `p` a permutation `σ` that maximizes `∑ᵢ x(i, σ(i))`. -/
 theorem hungarian : ∃ (P : Program) (C : ℕ), ∀ (n : ℕ) (x : Matrix (Fin n) (Fin n) ℝ) (s : Memory),
     0 < n → s.HoldsMatrix x → ∃ (t : ℕ) (s' : Memory) (σ : Equiv.Perm (Fin n)), Runs P s t s' ∧
       t ≤ C * n ^ 3 ∧ (∀ i : Fin n, s'.natArray "p" i = σ i) ∧ IsMaximumAssignment x σ := by
