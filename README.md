@@ -15,14 +15,15 @@ values of the matrices of eigenvectors, and solve an assignment problem.
 Every mathematical claim of the paper is stated, and proved or refuted, and so are the results that its proofs cite. The
 theorems of the paper are correct. The conclusion on which the method rests is not: **for isomorphic graphs, the method can
 return a matching that is not optimum**, even for the path on four nodes. The formalization proves exactly when the
-conclusion holds.
+conclusion holds. By results of other authors, which are cited and not formalized, it holds for almost all large undirected graphs with
+weights `0` and `1` (E4 in the [report](docs/Umeyama1988/REPORT.md)).
 
 ## Status
 
 | Part of the paper | Formalization |
 | --- | --- |
 | Section II, pp. 695–696: weighted graphs, the matching problem | proved |
-| Section III-A, pp. 696–697: Theorems 1 and 2, Equations (3) to (23) | proved |
+| Section III-A, pp. 696–697: Theorems 1 and 2, Equations (5) to (23) | proved |
 | Section III-A, p. 698: the method for isomorphic and nearly isomorphic graphs | refuted as printed; proved under a condition, which is necessary for isomorphic graphs (E4, E5) |
 | Section III-A, p. 698: the assignment problem in time `O(n³)` | proved |
 | Section III-B, p. 698: the example | proved, with one corrected digit (E9) |
@@ -59,7 +60,7 @@ Every claim of the paper with its Lean name is in [`REPORT.md`](docs/Umeyama1988
 | --- | --- |
 | E4 | For isomorphic graphs, the method can return a matching that is not optimum. Nodes with equal rows in `Ū_G` cannot be told apart by it |
 | E5 | The claim on nearly isomorphic graphs needs the same condition |
-| E1 | "Small perturbations will not effect the result of matching" is true of the optimum, and false of the method |
+| E1 | "Small perturbations will not effect the result of matching" is false of the method. Of the optimum, it is true that a matching optimum after a small change was optimum before it |
 | E7 | The paper says that its criterion for directed graphs has other minimizers than `J`, in general. The two are equal |
 | E6 | Minimizing this criterion does not minimize the symmetric and the skew-symmetric difference at the same time |
 | E9 | Equation (24) is printed with `≤` for `=`, and one eigenvalue of the first example is wrong in its last digit |
@@ -126,8 +127,8 @@ Lean and Mathlib `v4.37.0-rc1` ([`lean-toolchain`](lean-toolchain), [`lake-manif
 
 ## Related work and credits
 
-- The relaxation to orthogonal matrices was found at about the same time for the quadratic assignment problem (Finke, Burkard
-  and Rendl 1987). Zhao, Luo, Tang and Ma (2007) name conditions under which the method works well, one of them on the rows of
+- The problem over the orthogonal matrices was treated by Schönemann (1968), and the relaxation to them was used for the quadratic
+  assignment problem by Finke, Burkard and Rendl (1987). Zhao, Luo, Tang and Ma (2007) name conditions under which the method works well, one of them on the rows of
   the matrices of absolute values.
 - No other formalization of the paper was found. The full account, with sources, is in
   [`REPORT.md`](docs/Umeyama1988/REPORT.md), Section 10; what could come next is in its Section 11.
