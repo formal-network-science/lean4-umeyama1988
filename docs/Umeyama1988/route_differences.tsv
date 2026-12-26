@@ -1,0 +1,12 @@
+# label	difference	reason
+# The differences between the routes of the paper's proofs (paper_routes.tsv) and of the formal ones
+# that scripts/route_check.py reports, each with its reason. "*" stands for every result.
+#
+eq:15	-eq:4	The formal statement takes the equation `Q A Q* = B`, which is Equation (4), as its hypothesis, so that it applies to orthogonal and to unitary matrices. The results for graphs get it from Equation (4).
+eq:23	+sec3:orthogonal	That `Pᵀ P` is the identity is used in the computation `tr(Pᵀ P) = n`; the paper says that a permutation matrix is orthogonal at the start of Section III.
+sec3:isomorphic	+sec3:orthogonal	The same as for `eq:23`: Equation (15) is applied to the permutation matrix, which is orthogonal.
+sec3:method	-sec3:maximizes	The printed conclusion is false. The corrected statement says when it holds, and its proof needs the case of equality in Equation (22), not only that the matrix of an isomorphism maximizes the trace.
+sec4:isomorphic	+sec3:orthogonal	The same as for `sec3:isomorphic`, over the complex numbers.
+sec4:isomorphic	+sec4:criteria	The isomorphism is given by the criterion `J`, and the argument needs `P E_G Pᵀ = E_H`, that is, `J' = 0`. The paper says on p. 699 that the two criteria are equivalent when the graphs are isomorphic.
+sec4:method	-sec3:maximizes	The same as for `sec3:method`.
+sec4:method	+sec4:criteria	The same as for `sec4:isomorphic`.

@@ -29,6 +29,13 @@ theorem theorem1 (hA : A.IsHermitian) (hB : B.IsHermitian) (hα : Antitone α) (
     ∑ i, (α i - β i) ^ 2 ≤ ‖A - B‖ ^ 2 :=
   External.HoffmanWielandt1953.sum_sub_sq_le hA hB hα hβ hAα hBβ
 
+/-- A sequence of `n` indices that is strictly increasing is the identity. -/
+theorem eq_self_of_strictMono {f : Fin n → Fin n} (hf : StrictMono f) (k : Fin n) : f k = k := by
+  have h : ∀ e : Fin n ≃o Fin n, e = OrderIso.refl _ := fun e => Subsingleton.elim _ _
+  have hs : Function.Surjective f := Finite.surjective_of_injective hf.injective
+  have := DFunLike.congr_fun (h (StrictMono.orderIsoOfSurjective f hf hs)) k
+  simpa using this
+
 /-- A diagonal matrix of numbers of absolute value `1` is unitary. -/
 theorem diagonal_mem_unitaryGroup (hs : ∀ i, ‖s i‖ = 1) :
     diagonal s ∈ unitaryGroup (Fin n) 𝕜 := by
@@ -91,7 +98,8 @@ theorem mul_diagonal (h : IsEigendecomposition A UA α) (hs : ∀ i, ‖s i‖ =
     rw [Matrix.conjTranspose_mul]
     simp only [Matrix.mul_assoc]
 
-/-- The lower bound (9): `‖Q A Q* - B‖² ≥ ∑ᵢ (αᵢ - βᵢ)²`, by Theorem 1. -/
+/-- **Equation (9)** (`eq:9`): `‖Q A Q* - B‖² ≥ ∑ᵢ (αᵢ - βᵢ)²`, by Theorem 1, since the eigenvalues of
+`Q A Q*` are those of `A`. -/
 theorem le_norm_conj_sub_sq (hA : IsEigendecomposition A UA α) (hB : IsEigendecomposition B UB β)
     (hQ : Q ∈ unitaryGroup (Fin n) 𝕜) :
     ∑ i, (α i - β i) ^ 2 ≤ ‖Q * A * Qᴴ - B‖ ^ 2 :=
@@ -103,7 +111,7 @@ theorem minimizer_mem (hA : IsEigendecomposition A UA α) (hB : IsEigendecomposi
     (hs : ∀ i, ‖s i‖ = 1) : UB * diagonal s * UAᴴ ∈ unitaryGroup (Fin n) 𝕜 :=
   mul_mem (mul_mem hB.unitary (diagonal_mem_unitaryGroup hs)) (Unitary.star_mem hA.unitary)
 
-/-- The computation (10): `‖Q A Q* - B‖² = ∑ᵢ (αᵢ - βᵢ)²` for `Q = U_B S U_A*`, because
+/-- **Equation (10)** (`eq:10`): `‖Q A Q* - B‖² = ∑ᵢ (αᵢ - βᵢ)²` for `Q = U_B S U_A*`, because
 `S Λ S* = Λ` and the norm is invariant under multiplication by unitary matrices. -/
 theorem norm_minimizer_conj_sub_sq (hA : IsEigendecomposition A UA α)
     (hB : IsEigendecomposition B UB β) (hs : ∀ i, ‖s i‖ = 1) :

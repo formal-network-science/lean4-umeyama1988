@@ -47,7 +47,7 @@ theorem program_within {x : Matrix (Fin n) (Fin n) ℝ} (hn : 0 < n) (hs : s.Hol
     refine ⟨σ, hσ, fun τ => ?_⟩
     simpa only [entry, hs.entry] using hmax τ
 
-/-- The assignment problem is solved by the Hungarian method in `O(n³)` steps of the machine: on a
+/-- **The Hungarian method** (`cited:hungarian`) solves the assignment problem in `O(n³)` steps: on a
 memory that holds a real matrix `x`, the program halts within `C n ^ 3` steps, and the array `p`
 then holds a permutation `σ` that makes the sum of the entries `x i (σ i)` largest. -/
 theorem hungarian : ∃ (P : Program) (C : ℕ), ∀ (n : ℕ) (x : Matrix (Fin n) (Fin n) ℝ) (s : Memory),

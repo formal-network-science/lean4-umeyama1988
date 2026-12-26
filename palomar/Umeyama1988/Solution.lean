@@ -5,7 +5,7 @@ public import Umeyama1988.Section3.Example
 public import Umeyama1988.Section4.Counterexample
 public import Umeyama1988.Section4.Example
 public import Umeyama1988.Section5
-public import Umeyama1988.External.PapadimitriouSteiglitz1982.Basic
+public import Umeyama1988.Section3.Hungarian
 
 /-! # Umeyama 1988: the proofs of the statements of record
 

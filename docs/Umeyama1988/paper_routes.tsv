@@ -1,0 +1,71 @@
+# label	environment	proved	cited statements
+# Umeyama 1988 has no TeX source: the labels are the formalization's, one per claim, named after the
+# number of an equation or a theorem, or after the section and the content of a claim without one. A
+# claim that the paper states without an argument, or takes from another work, has proved = 0. The
+# results of other works have rows of their own, marked "cited". The claims refuted by the
+# formalization have rows ending in "-counterexample".
+#
+# II. The weighted graph matching problem (pp. 695-696)
+eq:1	equation	0
+eq:3	equation	0
+eq:4	equation	1	eq:3
+sec2:graph-isomorphism	claim	0
+sec2:node-weights	claim	0
+# III-A. Undirected graphs (pp. 696-698)
+sec3:orthogonal	claim	0
+sec3:multiple-roots	claim	0
+sec3:small-perturbations	claim	0
+sec3:small-perturbations-counterexample	claim	0
+cited:hoffman-wielandt	cited	0
+thm:1	theorem	1	cited:hoffman-wielandt
+eq:9	equation	1	thm:1
+eq:10	equation	0
+thm:2	theorem	1	eq:9,eq:10
+eq:11	equation	1	thm:2
+eq:15	equation	1	eq:4
+eq:16	equation	1	eq:15
+eq:20	equation	0
+eq:21	equation	0
+eq:22	equation	1	eq:21
+eq:23	equation	1	eq:16
+eq:24	equation	1	eq:20,eq:22,eq:23
+sec3:maximizes	claim	1	eq:22,eq:24
+sec3:isomorphic	claim	1	eq:16,eq:24,sec3:maximizes
+sec3:method	claim	1	sec3:maximizes
+sec3:method-counterexample	claim	0
+sec3:assignment	claim	0
+cited:hungarian	cited	0
+sec3:hungarian	claim	1	sec3:assignment,cited:hungarian
+sec3:nearly	claim	0
+# III-B. The example (p. 698)
+eq:27	equation	0
+eq:28	equation	0
+eq:29	equation	0
+eq:30	equation	0
+eq:31	equation	0
+eq:32	equation	0
+ex:undirected	claim	0
+# IV-A. Directed graphs (p. 699). The paper refers to the arguments of Section III-A.
+eq:33	equation	0
+eq:37	equation	0
+eq:42	equation	0
+sec4:criteria	claim	0
+thm:3	theorem	1	eq:9,eq:10
+thm:3-minimizers	claim	1	thm:3
+sec4:isomorphic	claim	1	eq:16,eq:24,sec3:maximizes
+sec4:method	claim	1	sec3:maximizes
+sec4:method-counterexample	claim	0
+sec4:nearly	claim	0
+# IV-B. The example (pp. 700-701)
+eq:50	equation	0
+eq:51	equation	0
+eq:52	equation	0
+eq:53	equation	0
+eq:54	equation	0
+eq:55	equation	0
+eq:56	equation	0
+eq:57	equation	0
+ex:directed	claim	0
+# V. Experiments (p. 701)
+eq:58	equation	0
+sec5:hill-climbing	claim	0

@@ -64,7 +64,7 @@ theorem sqrt_matrixCriterion_le_add (A B A' B' : Matrix (Fin n) (Fin n) 𝕜)
   rw [h]
   exact (norm_add_le _ _).trans (add_le_add_right (norm_sub_le _ _) _)
 
-/-- **Small perturbations** (`sec3:small-perturbations`), for the optimum: a matching that is optimum
+/-- A matching that is optimum
 for matrices sufficiently close to `A` and `B` is optimum for `A` and `B`. -/
 theorem exists_forall_optimum_of_norm_sub_lt (A B : Matrix (Fin n) (Fin n) 𝕜) :
     ∃ ε > 0, ∀ A' B' : Matrix (Fin n) (Fin n) 𝕜, ‖A - A'‖ < ε → ‖B - B'‖ < ε →
@@ -114,7 +114,7 @@ theorem norm_sub_norm_le (hA : IsEigendecomposition A UA α) (hB : IsEigendecomp
   have h2 := abs_norm_sub_norm_le (UB (Φ j) k * s k) (UA j k)
   rwa [norm_mul, hs, mul_one] at h2
 
-/-- **Nearly isomorphic graphs** (`sec3:nearly`), over `ℝ` or `ℂ`: if every permutation that preserves
+/-- Nearly isomorphic graphs, over `ℝ` or `ℂ`: if every permutation that preserves
 the rows of `Ū_G` is an automorphism, and the criterion of `Φ` is below a bound that depends on `G`
 only, then `Φ` is optimum, and the matchings that maximize the trace are the optimum ones. -/
 theorem exists_forall_isMethodOutput_iff (hA : IsEigendecomposition A UA α)

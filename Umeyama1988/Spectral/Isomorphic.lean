@@ -22,15 +22,26 @@ variable {n : ℕ} {𝕜 : Type*} [RCLike 𝕜] {A B UA UB Q : Matrix (Fin n) (F
 
 namespace IsEigendecomposition
 
-/-- If `Q A Q* = B`, then `A` and `B` have the same eigenvalues. -/
+/-- If `Q A Q* = B`, then `A` and `B` have the same eigenvalues, since they have the same
+characteristic polynomial. -/
 theorem eq_of_conj_eq (hA : IsEigendecomposition A UA α) (hB : IsEigendecomposition B UB β)
     (hQ : Q ∈ unitaryGroup (Fin n) 𝕜) (h : Q * A * Qᴴ = B) : α = β := by
-  have h1 := hA.le_norm_conj_sub_sq hB hQ
-  rw [h, sub_self, norm_zero, zero_pow two_ne_zero] at h1
-  have h2 := (Finset.sum_eq_zero_iff_of_nonneg fun i _ => sq_nonneg (α i - β i)).1
-    (le_antisymm h1 (by positivity))
+  have h1 := (hA.conj hQ).charpoly_eq
+  rw [h, hB.charpoly_eq] at h1
+  have hroots : ∀ γ : Fin n → ℝ, (∏ i, (Polynomial.X - Polynomial.C (γ i : 𝕜))).roots =
+      Multiset.map (fun i => (γ i : 𝕜)) Finset.univ.val := fun γ => by
+    rw [Polynomial.roots_prod _ _ (Finset.prod_ne_zero_iff.2 fun i _ =>
+      Polynomial.X_sub_C_ne_zero _)]
+    simp
+  have h2 := congrArg Polynomial.roots h1
+  rw [hroots, hroots] at h2
+  obtain ⟨σ, hσ⟩ := exists_perm_of_map_univ_eq h2
+  have h3 : ∀ i, α (σ i) = β i := fun i => RCLike.ofReal_injective (hσ i)
+  have hmono : StrictMono σ := fun i j hij => hA.strictAnti.lt_iff_gt.1 (by
+    rw [h3, h3]
+    exact hB.strictAnti hij)
   funext i
-  exact sub_eq_zero.1 (pow_eq_zero_iff two_ne_zero |>.1 (h2 i (Finset.mem_univ i)))
+  rw [← h3, eq_self_of_strictMono hmono]
 
 /-- **Equation (15)** (`eq:15`): if `Q A Q* = B`, then `Q U_A = U_B S`, since the eigenvectors of a
 matrix with distinct eigenvalues are determined up to factors of absolute value `1`. -/
@@ -110,9 +121,13 @@ theorem equation22 (hA : UA ∈ unitaryGroup (Fin n) 𝕜) (hB : UB ∈ unitaryG
 
 /-- **Equation (23)** (`eq:23`): `tr(Pᵀ U_H S U_G*) = tr(Pᵀ P) = n`. The transpose of `U_G` is missing in
 the printed equation. -/
-theorem equation23 (h : permutationMatrix 𝕜 Φ = UB * diagonal s * UAᴴ) :
-    trace ((permutationMatrix 𝕜 Φ)ᵀ * (UB * diagonal s * UAᴴ)) = n := by
-  rw [← h, ← conjTranspose_permutationMatrix, ← star_eq_conjTranspose,
+theorem equation23 (hA : IsEigendecomposition A UA α) (hB : IsEigendecomposition B UB β)
+    (h : matrixCriterion A B Φ = 0) : ∃ s : Fin n → 𝕜, (∀ i, ‖s i‖ = 1) ∧
+      trace ((permutationMatrix 𝕜 Φ)ᵀ * (UB * diagonal s * UAᴴ)) = n := by
+  rw [matrixCriterion_eq_zero_iff_conj, ← conjTranspose_permutationMatrix] at h
+  obtain ⟨s, hs, h1⟩ := hA.equation16 hB (permutationMatrix_mem_unitaryGroup Φ) h
+  refine ⟨s, hs, ?_⟩
+  rw [← h1, ← conjTranspose_permutationMatrix, ← star_eq_conjTranspose,
     mem_unitaryGroup_iff'.1 (permutationMatrix_mem_unitaryGroup Φ)]
   simp
 
@@ -120,14 +135,14 @@ theorem equation23 (h : permutationMatrix 𝕜 Φ = UB * diagonal s * UAᴴ) :
 (22) and (23). The printed equation has `≤ n`. -/
 theorem equation24 (hA : IsEigendecomposition A UA α) (hB : IsEigendecomposition B UB β)
     (h : matrixCriterion A B Φ = 0) : matchingTrace UA UB Φ = n := by
-  rw [matrixCriterion_eq_zero_iff_conj, ← conjTranspose_permutationMatrix] at h
-  obtain ⟨s, hs, h1⟩ := hA.equation16 hB (permutationMatrix_mem_unitaryGroup Φ) h
+  obtain ⟨s, hs, h1⟩ := equation23 hA hB h
   refine le_antisymm (equation22 hA.unitary hB.unitary Φ) ?_
   have h2 := equation20 (UA := UA) (UB := UB) hs Φ
-  rw [equation23 h1] at h2
+  rw [h1] at h2
   simpa using h2
 
-/-- The matrix `P` of an isomorphism maximizes `tr(Pᵀ Ū_H Ū_Gᵀ)` (after Equation (24)). -/
+/-- **After Equation (24)** (`sec3:maximizes`): the matrix `P` of an isomorphism maximizes
+`tr(Pᵀ Ū_H Ū_Gᵀ)`, since the trace is at most `n` for every permutation matrix. -/
 theorem isMethodOutput_of_eq_zero (hA : IsEigendecomposition A UA α)
     (hB : IsEigendecomposition B UB β) (h : matrixCriterion A B Φ = 0) :
     IsMethodOutput UA UB Φ := fun Ψ => by

@@ -159,7 +159,7 @@ theorem exists_isEigendecomposition_pathMatrix :
   exists_isEigendecomposition_of_krylov (v := firstNode 𝕜 n) isHermitian_pathMatrix
     (by rw [det_krylov_pathMatrix]; exact one_ne_zero)
 
-/-- **Multiple eigenvalues** (`sec3:multiple-roots`): the matrix `A + t B`, where `B` is the adjacency
+/-- The perturbation that `multiple_eigenvalues` uses: the matrix `A + t B`, where `B` is the adjacency
 matrix of a path, has distinct eigenvalues for every sufficiently small `t > 0`. -/
 theorem exists_isEigendecomposition_add_pathMatrix (hA : A.IsHermitian) :
     ∃ ε > 0, ∀ t : ℝ, 0 < t → t < ε → ∃ (U : Matrix (Fin n) (Fin n) 𝕜) (α : Fin n → ℝ),

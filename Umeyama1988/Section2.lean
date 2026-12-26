@@ -41,11 +41,17 @@ theorem criterion_eq_zero_iff :
   rw [criterion_eq_matrixCriterion, matrixCriterion_eq_zero_iff]
   rfl
 
-/-- **Equation (4)** (`eq:4`): `G` and `H` are isomorphic if and only if `P A_G Pᵀ = A_H` for a
-permutation matrix `P`. -/
-theorem equation4 : Isomorphic G H ↔ ∃ Φ : Equiv.Perm (Fin n),
-    permutationMatrix ℝ Φ * G.adjacency * (permutationMatrix ℝ Φ)ᵀ = H.adjacency := by
-  simp only [Isomorphic, criterion_eq_matrixCriterion, matrixCriterion_eq_zero_iff_conj]
+/-- **Equation (4)** (`eq:4`): the criterion of `Φ` is `0` if and only if `P A_G Pᵀ = A_H`, and so `G` and
+`H` are isomorphic if and only if this holds for some permutation matrix `P`. -/
+theorem equation4 (G H : WeightedGraph n) :
+    (∀ Φ : Equiv.Perm (Fin n), criterion G H Φ = 0 ↔
+      permutationMatrix ℝ Φ * G.adjacency * (permutationMatrix ℝ Φ)ᵀ = H.adjacency) ∧
+    (Isomorphic G H ↔ ∃ Φ : Equiv.Perm (Fin n),
+      permutationMatrix ℝ Φ * G.adjacency * (permutationMatrix ℝ Φ)ᵀ = H.adjacency) := by
+  have h : ∀ Φ : Equiv.Perm (Fin n), criterion G H Φ = 0 ↔
+      permutationMatrix ℝ Φ * G.adjacency * (permutationMatrix ℝ Φ)ᵀ = H.adjacency := fun Φ => by
+    rw [criterion_eq, sq_eq_zero_iff, norm_eq_zero, sub_eq_zero]
+  exact ⟨h, exists_congr h⟩
 
 /-- The optimum matchings of isomorphic graphs are the isomorphisms. -/
 theorem isOptimum_iff (h : Isomorphic G H) : IsOptimum G H Φ ↔ criterion G H Φ = 0 := by

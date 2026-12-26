@@ -72,10 +72,11 @@ theorem isomorphic (hG : IsEigendecomposition G.adjacency UG α)
     (∃ s : Fin n → ℝ, (∀ i, s i = 1 ∨ s i = -1) ∧
       permutationMatrix ℝ Φ = UH * diagonal s * UGᵀ) ∧
     matchingTrace UG UH Φ = n ∧ IsMethodOutput UG UH Φ := by
+  have hP := ((equation4 G H).1 Φ).1 hΦ
   rw [criterion_eq_matrixCriterion] at hΦ
   refine ⟨?_, equation24 hG hH hΦ, isMethodOutput_of_eq_zero hG hH hΦ⟩
-  rw [matrixCriterion_eq_zero_iff_conj, ← conjTranspose_permutationMatrix] at hΦ
-  obtain ⟨s, hs, h⟩ := hG.equation16 hH (permutationMatrix_mem_unitaryGroup Φ) hΦ
+  rw [← conjTranspose_permutationMatrix] at hP
+  obtain ⟨s, hs, h⟩ := hG.equation16 hH (permutationMatrix_mem_unitaryGroup Φ) hP
   exact ⟨s, forall_norm_eq_one_iff.1 hs, by rwa [conjTranspose_eq_transpose_of_trivial] at h⟩
 
 /-- **When the method is correct** (`sec3:method`): for isomorphic graphs, every permutation matrix

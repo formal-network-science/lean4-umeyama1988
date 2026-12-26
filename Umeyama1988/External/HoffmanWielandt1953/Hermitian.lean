@@ -35,7 +35,7 @@ theorem sum_sub_sq_le_of_diagonalization (hα : Antitone α) (hβ : Antitone β)
     (normSq_mem_doublyStochastic (mul_mem (Unitary.star_mem hV) hU))
     (sum_sub_sq_le_comp_perm hα hβ)
 
-/-- **Hoffman and Wielandt**, for Hermitian matrices: if `α₁ ≥ … ≥ αₙ` and `β₁ ≥ … ≥ βₙ` are the
+/-- **Hoffman and Wielandt** (`cited:hoffman-wielandt`), for Hermitian matrices: if `α₁ ≥ … ≥ αₙ` and `β₁ ≥ … ≥ βₙ` are the
 eigenvalues of `A` and `B`, counted with multiplicity, then `∑ᵢ (αᵢ - βᵢ)² ≤ ‖A - B‖²`. -/
 theorem sum_sub_sq_le (hA : A.IsHermitian) (hB : B.IsHermitian) (hα : Antitone α)
     (hβ : Antitone β) (hAα : A.charpoly = ∏ i, (Polynomial.X - Polynomial.C (α i : 𝕜)))

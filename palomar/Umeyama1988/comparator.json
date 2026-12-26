@@ -1,0 +1,33 @@
+{
+  "challenge_module": "Umeyama1988.Challenge",
+  "solution_module": "Umeyama1988.Solution",
+  "theorem_names": [
+    "Umeyama1988Challenge.criterion_eq",
+    "Umeyama1988Challenge.theorem1",
+    "Umeyama1988Challenge.theorem2",
+    "Umeyama1988Challenge.equation11",
+    "Umeyama1988Challenge.theorem3",
+    "Umeyama1988Challenge.theorem3_minimizers",
+    "Umeyama1988Challenge.isomorphic",
+    "Umeyama1988Challenge.path_counterexample",
+    "Umeyama1988Challenge.method_correct",
+    "Umeyama1988Challenge.nearly_isomorphic",
+    "Umeyama1988Challenge.equation42",
+    "Umeyama1988Challenge.hermitianCriterion_eq",
+    "Umeyama1988Challenge.directed_isomorphic",
+    "Umeyama1988Challenge.directedCycle_counterexample",
+    "Umeyama1988Challenge.directed_method_correct",
+    "Umeyama1988Challenge.directed_nearly_isomorphic",
+    "Umeyama1988Challenge.assignment",
+    "Umeyama1988Challenge.hungarian",
+    "Umeyama1988Challenge.example_undirected",
+    "Umeyama1988Challenge.example_directed"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

@@ -34,7 +34,7 @@ theorem conjTranspose_permutationMatrix (Φ : Equiv.Perm (Fin n)) :
   ext i j
   by_cases h : j = Φ i <;> simp [permutationMatrix, h]
 
-/-- A permutation matrix is orthogonal, or unitary (Section III-A). -/
+/-- **Section III** (`sec3:orthogonal`): a permutation matrix is orthogonal, or unitary over `ℂ`. -/
 theorem permutationMatrix_mem_unitaryGroup (Φ : Equiv.Perm (Fin n)) :
     permutationMatrix 𝕜 Φ ∈ unitaryGroup (Fin n) 𝕜 := by
   rw [mem_unitaryGroup_iff, star_eq_conjTranspose, conjTranspose_permutationMatrix]
@@ -98,7 +98,7 @@ theorem matchingTrace_eq (UG UH : Matrix (Fin n) (Fin n) 𝕜) (Φ : Equiv.Perm 
   rw [matchingTrace, h]
   simp [absMatrix, Matrix.mul_apply]
 
-/-- **The assignment problem** (`sec3:assignment`): the maximization of `tr(Pᵀ Ū_H Ū_Gᵀ)` over the
+/-- **An assignment problem** (`sec3:assignment`): the maximization of `tr(Pᵀ Ū_H Ū_Gᵀ)` over the
 permutation matrices is the assignment problem for the matrix `Ū_H Ū_Gᵀ`. Its solution `σ = Φ⁻¹` sends the
 nodes of `H` to those of `G`, as the permutation `π` of Equation (17). -/
 theorem assignment (UG UH : Matrix (Fin n) (Fin n) 𝕜) (Φ : Equiv.Perm (Fin n)) :

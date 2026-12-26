@@ -29,13 +29,6 @@ theorem sum_norm_sq_col_unitary_mul {V : Matrix (Fin n) (Fin n) 𝕜}
   rw [key, key, conjTranspose_mul, Matrix.mul_assoc, ← Matrix.mul_assoc Vᴴ,
     ← star_eq_conjTranspose V, mem_unitaryGroup_iff'.1 hV, Matrix.one_mul]
 
-/-- A sequence of `n` indices that is strictly increasing is the identity. -/
-theorem eq_self_of_strictMono {f : Fin n → Fin n} (hf : StrictMono f) (k : Fin n) : f k = k := by
-  have h : ∀ e : Fin n ≃o Fin n, e = OrderIso.refl _ := fun e => Subsingleton.elim _ _
-  have hs : Function.Surjective f := Finite.surjective_of_injective hf.injective
-  have := DFunLike.congr_fun (h (StrictMono.orderIsoOfSurjective f hf hs)) k
-  simpa using this
-
 section Residual
 
 variable {B U X : Matrix (Fin n) (Fin n) 𝕜} {β μ : Fin n → ℝ} {ρ κ : ℝ}

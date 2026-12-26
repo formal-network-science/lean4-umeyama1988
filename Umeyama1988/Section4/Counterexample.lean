@@ -53,7 +53,7 @@ theorem directedCycle_counterexample : ∃ G : WeightedGraph 3, G.ArcsOnly ∧
       ext i k
       fin_cases k <;> fin_cases i <;>
         simp [krylov, pow_two, Matrix.mulVec, dotProduct, Fin.sum_univ_three, Matrix.mul_apply] <;>
-        ring_nf <;> simp [Complex.I_sq]
+        ring_nf <;> norm_num [Complex.I_sq]
     rw [h1, det_fin_three]
     simp
     ring_nf
