@@ -2,10 +2,11 @@
 
 [![Lean Action CI](https://github.com/formal-network-science/lean4-umeyama1988/actions/workflows/lean_action_ci.yml/badge.svg)](https://github.com/formal-network-science/lean4-umeyama1988/actions/workflows/lean_action_ci.yml)
 
-A Lean 4 formalization of S. Umeyama (1988), "An eigendecomposition approach to weighted graph matching problems", IEEE
-Transactions on Pattern Analysis and Machine Intelligence 10(5), 695–703, <https://doi.org/10.1109/34.6778>. It belongs to
-the hub [lean4-netsci-alignment](https://github.com/formal-network-science/lean4-netsci-alignment) (Network alignment and
-comparison), in the collection rooted at [lean4-netsci](https://github.com/formal-network-science/lean4-netsci).
+A Lean 4 formalization of Shinji Umeyama (1988), "An eigendecomposition approach to weighted graph matching problems",
+IEEE Transactions on Pattern Analysis and Machine Intelligence 10(5), 695–703, <https://doi.org/10.1109/34.6778>. It
+belongs to the hub [lean4-netsci-alignment](https://github.com/formal-network-science/lean4-netsci-alignment) (Network
+alignment and comparison), in the collection rooted at
+[lean4-netsci](https://github.com/formal-network-science/lean4-netsci).
 
 Given two weighted graphs `G` and `H` with `n` nodes each, the paper looks for the one-to-one correspondence between their
 nodes that makes the weights agree best. Over the orthogonal matrices, instead of the permutation matrices, the

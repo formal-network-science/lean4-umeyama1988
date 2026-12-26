@@ -40,7 +40,7 @@ classification:
 sources:
   - title: "An eigendecomposition approach to weighted graph matching problems"
     authors:
-      - "S. Umeyama"
+      - "Shinji Umeyama"
     id: "doi:10.1109/34.6778"
     type: "article"
     location: "IEEE Transactions on Pattern Analysis and Machine Intelligence 10 (5), 695-703 (1988)"
