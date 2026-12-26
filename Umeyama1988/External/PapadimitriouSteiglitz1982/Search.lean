@@ -11,7 +11,7 @@ and the augmentation then moves the rows of the columns of a path of the tree. -
 
 namespace External.PapadimitriouSteiglitz1982
 
-open Umeyama1988 Function
+open AlgorithmAnalysis.RAM Function
 
 variable {n i : ℕ} {x : ℕ → ℝ} {s : Memory}
 

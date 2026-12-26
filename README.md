@@ -87,9 +87,10 @@ paper has a gap, or an argument that fails, another is given (Section 7).
 | Library | Provides |
 | --- | --- |
 | Mathlib | matrices and the spectral theorem, Birkhoff's theorem, the rearrangement inequality |
+| [Algorithm Analysis](https://github.com/vltanh/lean4-algorithm-analysis) (`AlgorithmAnalysis`) | the real RAM: programs, their semantics and a logic for their running times |
 | [lean4-netsci](https://github.com/formal-network-science/lean4-netsci) (`NetworkScience`), [lean4-netsci-alignment](https://github.com/formal-network-science/lean4-netsci-alignment) (`NetSciAlignment`) | the libraries of the collection and of the hub, which every paper of the hub requires |
 
-The machine and the logic of its programs are adapted from
+The definition of the machine is adapted from
 [lean4-nagamochi1992](https://github.com/formal-network-science/lean4-nagamochi1992) (Apache-2.0).
 
 ## Palomar
@@ -119,7 +120,7 @@ Lean and Mathlib `v4.37.0-rc1` ([`lean-toolchain`](lean-toolchain), [`lake-manif
 | [`Umeyama1988/`](Umeyama1988) | the paper's library: `Defs` (the definitions of the Challenge), `PermutationMatrix`, and one module or directory for each of Sections 2 to 5 |
 | [`Umeyama1988/Spectral/`](Umeyama1988/Spectral) | the arguments that Sections III and IV have in common, over the real and the complex numbers |
 | [`Umeyama1988/Examples/`](Umeyama1988/Examples) | what the two numerical examples have in common |
-| [`Umeyama1988/Machine/`](Umeyama1988/Machine) | a logic for the programs and their running times |
+| [`Umeyama1988/Machine.lean`](Umeyama1988/Machine.lean) | the translation of the programs of Algorithm Analysis to the machine of the statements |
 | [`Umeyama1988/Basic/`](Umeyama1988/Basic) | general mathematics |
 | [`Umeyama1988/External/`](Umeyama1988/External) | the cited results, one directory for each source |
 | [`palomar/Umeyama1988/`](palomar/Umeyama1988) | the Palomar submission |

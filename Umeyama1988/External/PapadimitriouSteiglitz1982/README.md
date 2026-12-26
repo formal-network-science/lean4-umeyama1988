@@ -49,4 +49,7 @@ The row that is being inserted is the row of an additional column, the root, wit
 | [`Search.lean`](Search.lean) | the insertion of a row: the search for a free column and the augmentation |
 | [`Basic.lean`](Basic.lean) | the program is correct and halts within `78 n³` steps; the theorem |
 
-The rules for reasoning on programs are in [`Machine/Basic.lean`](../../Machine/Basic.lean).
+The program is written for the real RAM of
+[Algorithm Analysis](https://github.com/vltanh/lean4-algorithm-analysis), which has these operations and
+others, and its time is proved with the program logic of that library. [`Machine.lean`](../../Machine.lean)
+translates the program and its runs to the machine of the statement, with the same number of steps.

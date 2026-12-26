@@ -1,6 +1,6 @@
 module
 
-public import Umeyama1988.Machine.Basic
+public import AlgorithmAnalysis.RAM.Notation
 public import Umeyama1988.External.PapadimitriouSteiglitz1982.Potentials
 
 /-! # The Hungarian method: the program
@@ -23,7 +23,7 @@ The output is the array `"p"`, which gives the column of each row. -/
 
 namespace External.PapadimitriouSteiglitz1982
 
-open Umeyama1988
+open AlgorithmAnalysis.RAM
 
 /-- `u i` becomes the largest entry of the row `i`, `r i` the index of its first entry, `v` zero,
 and all columns are free. -/

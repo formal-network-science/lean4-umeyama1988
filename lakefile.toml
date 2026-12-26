@@ -13,13 +13,20 @@ maxSynthPendingDepth = 3
 [[require]]
 name = "NetworkScience"
 git = "https://github.com/formal-network-science/lean4-netsci"
-rev = "ac8322235ac11cc6cc045a5c32536273ccbc33b8"
+rev = "78578cc6543a9511477437727cc330846bf55712"
 
 # The hub of this paper: Network alignment and comparison.
 [[require]]
 name = "NetSciAlignment"
 git = "https://github.com/formal-network-science/lean4-netsci-alignment"
-rev = "931eb09fd448939b878375c5be4de80847c4ee29"
+rev = "53c798b54736a825a07b1bf09c4adb6119212436"
+
+# The real RAM: the programs, their semantics, a logic for running times (`AlgorithmAnalysis.RAM`),
+# used in proofs only.
+[[require]]
+name = "AlgorithmAnalysis"
+git = "https://github.com/vltanh/lean4-algorithm-analysis"
+rev = "925f0b5e6b6efd45b8990151c6ca8a46d898bcb5"
 
 [[require]]
 name = "mathlib"

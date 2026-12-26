@@ -1,6 +1,7 @@
 module
 
 public import Umeyama1988.External.PapadimitriouSteiglitz1982.Search
+public import Umeyama1988.Machine
 
 /-! # The Hungarian method solves the assignment problem in cubic time
 
@@ -11,13 +12,14 @@ Prentice-Hall, 1982, in the form in which the paper cites it. -/
 
 namespace External.PapadimitriouSteiglitz1982
 
-open Umeyama1988 Function
+open Umeyama1988
+open AlgorithmAnalysis.RAM (Within wp_seq)
 
 variable {n : ℕ} {s : Memory}
 
 /-- The program halts within `78 n ^ 3` steps, and the array `p` gives a largest assignment. -/
 theorem program_within {x : Matrix (Fin n) (Fin n) ℝ} (hn : 0 < n) (hs : s.HoldsMatrix x) :
-    Within program s (78 * n ^ 3) fun s' => ∃ σ : Equiv.Perm (Fin n),
+    Within program s.toRAM (78 * n ^ 3) fun s' => ∃ σ : Equiv.Perm (Fin n),
       (∀ i : Fin n, s'.natArray "p" i = σ i) ∧ IsMaximumAssignment x σ := by
   have h1 : n ≤ n * n := Nat.le_mul_self n
   have h2 : n * n ≤ n * n * n := Nat.le_mul_of_pos_right _ hn
@@ -26,7 +28,7 @@ theorem program_within {x : Matrix (Fin n) (Fin n) ℝ} (hn : 0 < n) (hs : s.Hol
   have h5 : n ^ 3 = n * n * n := by ring
   apply Within.of_wp
   rw [program, wp_seq]
-  refine (prepare_spec hs.size rfl).wp (by omega) ?_
+  refine (prepare_spec (s := s.toRAM) hs.size rfl).wp (by omega) ?_
   rintro s₁ k₁ ⟨hB, hf, hc⟩ - hk₁
   rw [wp_seq]
   refine (Within.forLt (N := n) (c := 18 * n * n + 23 * n + 8)
@@ -55,8 +57,8 @@ theorem hungarian : ∃ (P : Program) (C : ℕ), ∀ (n : ℕ) (x : Matrix (Fin 
     0 < n → s.HoldsMatrix x → ∃ (t : ℕ) (s' : Memory) (σ : Equiv.Perm (Fin n)),
       Runs P s t s' ∧ t ≤ C * n ^ 3 ∧ (∀ i : Fin n, s'.natArray "p" i = σ i) ∧
       IsMaximumAssignment x σ :=
-  ⟨program, 78, fun _ _ _ hn hs =>
-    let ⟨t, s', hr, ht, σ, hσ, hmax⟩ := program_within hn hs
+  ⟨.ofRAM program, 78, fun _ _ _ hn hs =>
+    let ⟨t, s', hr, ht, σ, hσ, hmax⟩ := exists_runs (by decide) (program_within hn hs)
     ⟨t, s', σ, hr, ht, hσ, hmax⟩⟩
 
 end External.PapadimitriouSteiglitz1982

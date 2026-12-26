@@ -6,8 +6,9 @@ declarations in the namespace `External.<Source>`, and a [`README.md`](README.md
 statement, and how the paper uses it. Each result is stated in its source's terms and proved
 (formalize-math-paper, Phase 5). These modules import Mathlib, [`Umeyama1988/Basic/`](../Basic) and the libraries
 this repository requires, not the paper's library. The exception is the machine on which running times are
-counted: it is defined with the paper's definitions ([`Umeyama1988/Defs.lean`](../Defs.lean)), and its logic is in
-[`Umeyama1988/Machine/`](../Machine).
+counted: it is defined with the paper's definitions ([`Umeyama1988/Defs.lean`](../Defs.lean)), and
+[`Umeyama1988/Machine.lean`](../Machine.lean) translates the programs of
+[Algorithm Analysis](https://github.com/vltanh/lean4-algorithm-analysis) to it.
 
 | Source | Result | Argument |
 | --- | --- | --- |

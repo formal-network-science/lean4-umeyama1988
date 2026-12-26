@@ -75,8 +75,12 @@ related_formalizations:
   - id: "https://github.com/formal-network-science/lean4-nagamochi1992"
     relationship: "builds-on"
     note: >-
-      Lean 4 (December 2026), by the same author. The machine and the logic of its programs are adapted
-      from it.
+      Lean 4 (December 2026), by the same author. The definition of the machine is adapted from it.
+  - id: "https://github.com/vltanh/lean4-algorithm-analysis"
+    relationship: "builds-on"
+    note: >-
+      Lean 4 (December 2026). Its real RAM and its program logic for running times are used here, for the
+      proof of the running time of the Hungarian method.
   - id: "https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ITP.2026.33"
     relationship: "independent"
     note: >-

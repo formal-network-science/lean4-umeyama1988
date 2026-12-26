@@ -1,5 +1,7 @@
 module
 
+public import AlgorithmAnalysis.RAM.Compose
+public import AlgorithmAnalysis.RAM.Loops
 public import Umeyama1988.External.PapadimitriouSteiglitz1982.Program
 public import Mathlib.Tactic.Push
 
@@ -11,7 +13,7 @@ What each loop of the program does to the arrays, and in how many steps. -/
 
 namespace External.PapadimitriouSteiglitz1982
 
-open Umeyama1988 Function
+open AlgorithmAnalysis.RAM Function
 
 variable {n : ℕ} {s : Memory}
 

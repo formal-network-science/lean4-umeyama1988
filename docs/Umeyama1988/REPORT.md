@@ -47,7 +47,7 @@ examples.
 | Result | Where the paper uses it | Source | Theorem in `External/` | Argument |
 | --- | --- | --- | --- | --- |
 | Theorem 1: `‖A - B‖² ≥ ∑ᵢ (αᵢ - βᵢ)²` for Hermitian matrices, with the eigenvalues in decreasing order | the proofs of Theorems 2 and 3 | [8] Hoffman and Wielandt 1953 | [`External.HoffmanWielandt1953.sum_sub_sq_le`](../../Umeyama1988/External/HoffmanWielandt1953/Hermitian.lean#L40) | doubly stochastic matrices, Birkhoff's theorem, the rearrangement inequality |
-| The assignment problem is solved in `O(n³)` steps | p. 698, the running time of the last step of the method | [9] Papadimitriou and Steiglitz 1982 | [`External.PapadimitriouSteiglitz1982.hungarian`](../../Umeyama1988/External/PapadimitriouSteiglitz1982/Basic.lean#L54) | primal-dual, with potentials and the least slack of each column; one program, at most `78 n³` steps |
+| The assignment problem is solved in `O(n³)` steps | p. 698, the running time of the last step of the method | [9] Papadimitriou and Steiglitz 1982 | [`External.PapadimitriouSteiglitz1982.hungarian`](../../Umeyama1988/External/PapadimitriouSteiglitz1982/Basic.lean#L56) | primal-dual, with potentials and the least slack of each column; one program, at most `78 n³` steps |
 
 Neither source was read. The statements are those that the paper gives. The theorem of [8] is about normal matrices, and
 only the Hermitian case is used and proved.
@@ -228,6 +228,8 @@ Distinct eigenvalues are needed for Equation (11): for `A = B = I` every orthogo
   registers and arrays of natural numbers, which can be addresses, and of real numbers, which it can add, subtract and
   compare. On natural numbers a program can only add or subtract one. `O(n³)` says that one program and one constant work
   for every `n > 0` and every matrix. The computation of the eigenvectors is not part of the claim, and the paper gives no time for it.
+  The program is written for the real RAM of the library [Algorithm Analysis](https://github.com/vltanh/lean4-algorithm-analysis), which has
+  these operations and others, and [`Umeyama1988/Machine.lean`](../../Umeyama1988/Machine.lean) translates it to this machine, with the same number of steps.
 - The tables of the examples are inequalities: each printed entry is within half a unit of its last decimal of the exact
   one. For the matrices of eigenvectors, some eigendecomposition agrees with the table. For the matrices of absolute
   values and their products, all do. The proofs use rational approximations, checked by the kernel.
@@ -270,7 +272,7 @@ The results that use a result from prior work are listed here. All the others de
 | Theorem 2 | [`theorem2`](../../Umeyama1988/Section3/Undirected.lean#L33) | [`External.HoffmanWielandt1953.sum_sub_sq_le`](../../Umeyama1988/External/HoffmanWielandt1953/Hermitian.lean#L40) |
 | Equation (11) | [`equation11`](../../Umeyama1988/Section3/Undirected.lean#L53) | [`External.HoffmanWielandt1953.sum_sub_sq_le`](../../Umeyama1988/External/HoffmanWielandt1953/Hermitian.lean#L40) |
 | Theorem 3 | [`theorem3`](../../Umeyama1988/Section4/Directed.lean#L26), [`theorem3_minimizers`](../../Umeyama1988/Section4/Directed.lean#L38) | [`External.HoffmanWielandt1953.sum_sub_sq_le`](../../Umeyama1988/External/HoffmanWielandt1953/Hermitian.lean#L40) |
-| p. 698, the running time | [`method_running_time`](../../Umeyama1988/Section3/Hungarian.lean#L21) | [`External.PapadimitriouSteiglitz1982.hungarian`](../../Umeyama1988/External/PapadimitriouSteiglitz1982/Basic.lean#L54) |
+| p. 698, the running time | [`method_running_time`](../../Umeyama1988/Section3/Hungarian.lean#L21) | [`External.PapadimitriouSteiglitz1982.hungarian`](../../Umeyama1988/External/PapadimitriouSteiglitz1982/Basic.lean#L56) |
 
 The other claims of the paper and their Lean names:
 
@@ -415,6 +417,6 @@ that there is none.
 - [`Umeyama1988/Basic/`](../../Umeyama1988/Basic) and `External.HoffmanWielandt1953` could go to Mathlib: the minimum of a linear function on the doubly
   stochastic matrices, the doubly stochastic matrix of a unitary one, and the inequality of Hoffman and Wielandt, whose general case is about normal
   matrices.
-- The Hungarian method, [`External.PapadimitriouSteiglitz1982.hungarian`](../../Umeyama1988/External/PapadimitriouSteiglitz1982/Basic.lean#L54), can serve other papers that solve an assignment problem.
+- The Hungarian method, [`External.PapadimitriouSteiglitz1982.hungarian`](../../Umeyama1988/External/PapadimitriouSteiglitz1982/Basic.lean#L56), can serve other papers that solve an assignment problem.
 - The remark of E4 on cospectral nodes could be proved with the Vandermonde matrix of the eigenvalues, which
   [`Umeyama1988/Spectral/Distinct.lean`](../../Umeyama1988/Spectral/Distinct.lean) uses for another purpose.
