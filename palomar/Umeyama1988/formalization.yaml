@@ -1,0 +1,278 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Umeyama 1988: weighted graph matching by eigendecompositions"
+  description: >-
+    A Lean 4 formalization of S. Umeyama, "An eigendecomposition approach to weighted graph matching
+    problems" (IEEE Transactions on Pattern Analysis and Machine Intelligence 10, 1988).
+
+
+    Two weighted graphs G and H have n nodes each. The problem is to find the one-to-one correspondence
+    between their nodes, or the permutation matrix P, that minimizes J(P) = ||P A_G P^T - A_H||^2 for
+    their adjacency matrices. Over the orthogonal matrices the minimum is the sum of the squares of the
+    differences of the eigenvalues, and the eigendecompositions A_G = U_G L_G U_G^T and A_H = U_H L_H
+    U_H^T give the matrices that attain it. The paper's method returns a permutation matrix that
+    maximizes tr(P^T |U_H| |U_G|^T), where |U| has the absolute values of the entries of U. Directed
+    graphs are treated through Hermitian matrices. Proved: the theorems for orthogonal and for unitary
+    matrices, that the matrix of an isomorphism maximizes the trace, that the last step is an assignment
+    problem, which one program solves in O(n^3) steps, and the paper's two numerical examples.
+
+
+    The paper concludes that for isomorphic graphs a matrix that maximizes the trace is optimum. This is
+    false, for the path on four nodes and, for directed graphs, the cycle on three. It is proved that the
+    conclusion holds exactly when every permutation of the nodes that preserves the rows of |U_G| is an
+    automorphism of G, and that under this condition the method returns the optimum matchings for nearly
+    isomorphic graphs. The criterion that the paper introduces for directed graphs is proved to be equal
+    to J, while the paper says that they differ. The two results that the paper cites for its proofs and
+    its running time, the theorem of Hoffman and Wielandt for Hermitian matrices and the Hungarian
+    method, are proved too. The paper's simulations are not formalized.
+  authors:
+    - "The-Anh Vu-Le"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "The-Anh Vu-Le"
+
+classification:
+  arxiv: ["cs.DS", "math.CO", "cs.CV"]
+  msc2020: ["05C50", "05C60", "15A42", "90C27", "68R10", "68W40"]
+
+sources:
+  - title: "An eigendecomposition approach to weighted graph matching problems"
+    authors:
+      - "S. Umeyama"
+    id: "doi:10.1109/34.6778"
+    type: "article"
+    location: "IEEE Transactions on Pattern Analysis and Machine Intelligence 10 (5), 695-703 (1988)"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+  - title: "The variation of the spectrum of a normal matrix"
+    authors:
+      - "A. J. Hoffman"
+      - "H. W. Wielandt"
+    id: "doi:10.1215/S0012-7094-53-02004-3"
+    type: "article"
+    location: "Duke Mathematical Journal 20 (1), 37-39 (1953)"
+    relationship: "adapts"
+    note: >-
+      The inequality for Hermitian matrices, the case that the paper uses; the article's theorem is about
+      normal matrices. The article was not read. The proof is by doubly stochastic matrices, Birkhoff's
+      theorem and the rearrangement inequality.
+  - title: "Combinatorial Optimization: Algorithms and Complexity"
+    authors:
+      - "Christos H. Papadimitriou"
+      - "Kenneth Steiglitz"
+    id: "isbn:0131524623"
+    type: "book"
+    location: "Prentice-Hall (1982)"
+    relationship: "independently-proves"
+    note: >-
+      The assignment problem in O(n^3) steps by the Hungarian method, as the paper states it. The book was
+      not read. The proof is a primal-dual one, with potentials on the rows and columns and the least
+      slack of each column, for a program of a random-access machine.
+
+related_formalizations:
+  - id: "https://github.com/formal-network-science/lean4-nagamochi1992"
+    relationship: "builds-on"
+    note: >-
+      Lean 4 (December 2026), by the same author. The machine and the logic of its programs are adapted
+      from it.
+  - id: "https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ITP.2026.33"
+    relationship: "independent"
+    note: >-
+      Isabelle/HOL, by M. Abdulaziz, T. Ammer and C. Madlener (ITP 2026): an executable Hungarian method
+      for bipartite graphs, with its correctness and without a verified running time. Not used.
+  - id: "https://rammalahmad.github.io/atlas/docs/Atlas/HighDimensionalStatistics/code/Chapter4/Background_Hoffman_Wielandt.html"
+    relationship: "independent"
+    note: >-
+      Lean 4: a version of the inequality of Hoffman and Wielandt for singular values, stated without a
+      proof. Not used.
+
+status:
+  scope: >-
+    Every mathematical claim of the paper is stated: the matching problem of Section II, Theorems 1 to 3,
+    the equations of Sections III and IV, the method for isomorphic and nearly isomorphic graphs, the
+    assignment problem and its running time, the two examples with their tables, and Equation (58) and
+    the end of hill climbing in Section V. The true ones are proved. The conclusion for isomorphic graphs
+    and two remarks on the criterion for directed graphs are refuted, as is the remark on small
+    perturbations for the matching that the method returns, and the closest correct statements are
+    proved. The two results from the literature that the paper uses for its proofs and its running time
+    are proved. Not formalized: the simulations of Section V and the conclusions drawn
+    from them, and the references that give context only.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["claude-opus-5-6", "claude-haiku-5-5"]
+      framework: "Claude Code 2.1.358, in the VS Code extension"
+      tool_setup: >-
+        The formalize-math-paper skill, version 4.8.3 (https://github.com/vltanh/formalize-math-paper):
+        a main session that wrote the inventory, the definitions, the statements, the proofs of the
+        paper's results and the documents, and sub-agents (7 in all, at most 2 at once): a prover for
+        the Hungarian method, independent reviewers of the statements, of the proofs and of the report,
+        and readers of web pages, the only ones that used Claude Haiku 5.5.
+      cost:
+        wall_time: "1.0 h, to the audited formalization"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: >-
+        The maintainer asked for the formalization of the paper with the formalize-math-paper skill. Its
+        rules and the conventions of the collection settled the other choices.
+  spend_usd: "not tracked"
+  notes: >-
+    The maintainer chose the paper; Claude Code, with Claude Opus 5.6, wrote the formalization and the
+    documents, with independent agent reviews of the statements, the proofs, the findings and the
+    literature. No person has reviewed the proofs. See docs/Umeyama1988/CREDITS.md in the repository at
+    the submitted commit.
+
+fidelity:
+  divergences: >-
+    Readings. The nodes are numbered from 0. The entry (i, j) of the permutation matrix is 1 when the node
+    j of G corresponds to the node i of H. The weight of (i, i) is the weight of a node, which the paper
+    admits in a remark; the counterexamples have none. The eigendecompositions are given, with distinct
+    eigenvalues in decreasing order, and the results hold for every choice of the eigenvectors. The method
+    is the set of its possible results, since the paper does not say which maximizing matrix is returned.
+    Nearly isomorphic means that some matching has a criterion less than a bound that depends on G. O(n^3)
+    says that one program and one constant work for every n and every matrix, on a random-access machine
+    that adds or subtracts one from a natural number, adds, subtracts and compares real numbers, and
+    addresses arrays, each at unit cost. The other readings are in docs/Umeyama1988/REPORT.md, Section 6.
+
+
+    Statements. For isomorphic graphs, that every matrix that maximizes the trace is optimum is proved
+    equivalent to a condition on the rows of |U_G|, in the place of the printed claim without a condition,
+    which has counterexamples (E4). The claim on nearly isomorphic graphs has the same condition (E5).
+    Equation (24) is an equality; the printed sign is a misprint (E9). The two criteria for directed graphs
+    are proved equal, in the place of the paper's remark that they differ in general (E7). That the
+    matrices of Equation (11) and of Theorem 3 are the only minimizers is proved, which the paper does not
+    show (E2).
+
+
+    Proofs. They follow the paper's arguments. The exceptions are the steps where the argument fails or is
+    missing: the method for isomorphic graphs is analyzed by the case of equality in Equation (22) (E4),
+    the nearly isomorphic graphs by the continuity of eigenvalues and eigenvectors (E5), and the
+    minimizers of Equation (11) by the case of equality for doubly stochastic matrices (E2), and the
+    equality of the eigenvalues of isomorphic graphs by their characteristic polynomials (E3). The
+    perturbation that makes the eigenvalues distinct, stated without an argument, uses a cyclic vector.
+    The report, Section 7, has the list.
+
+
+    Cited results. The theorem of Hoffman and Wielandt and the Hungarian method are proved by the arguments
+    named in the notes of their sources; neither source was read.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude Opus 5.6 sub-agent: the statements of the library and of the Challenge, against the scan of the paper"
+    - "Claude Opus 5.6 sub-agent: the proofs, the numerical tables, the routes and the cited results, against the scan of the paper"
+    - "Claude Opus 5.6 sub-agent: the findings, readings and departures of the report, its account of the literature, and the README, against the scan, the Lean code and the sources"
+  notes: >-
+    Independent agents checked the statements and the proofs against the scan of the paper, and the
+    findings of the report and its account of the literature against the scan and the sources. No person
+    has reviewed the work.
+
+alignment:
+  namespace: "Umeyama1988Challenge"
+  statements:
+    - source: "Equation (3), p. 696"
+      lean: "Umeyama1988Challenge.criterion_eq"
+      module: "Umeyama1988.Challenge"
+      status: "proved"
+      note: "the criterion J is the square of the norm of P A_G P^T - A_H"
+    - source: "Theorem 1, p. 696"
+      lean: "Umeyama1988Challenge.theorem1"
+      module: "Umeyama1988.Challenge"
+      status: "proved"
+      note: "Hoffman and Wielandt, for Hermitian matrices with eigenvalues in decreasing order"
+    - source: "Theorem 2, p. 697"
+      lean: "Umeyama1988Challenge.theorem2"
+      module: "Umeyama1988.Challenge"
+      status: "proved"
+      note: "the minimum over the orthogonal matrices, attained at U_B S U_A^T"
+    - source: "Equation (11), p. 697"
+      lean: "Umeyama1988Challenge.equation11"
+      module: "Umeyama1988.Challenge"
+      status: "proved"
+      note: "these are the only minimizers; the paper shows that they are minimizers (E2)"
+    - source: "Theorem 3, p. 699"
+      lean: "Umeyama1988Challenge.theorem3"
+      module: "Umeyama1988.Challenge"
+      status: "proved"
+      note: "the same minimum over the unitary matrices, for Hermitian matrices"
+    - source: "Theorem 3, p. 699"
+      lean: "Umeyama1988Challenge.theorem3_minimizers"
+      module: "Umeyama1988.Challenge"
+      status: "proved"
+      note: "the only minimizers; the paper does not claim it"
+    - source: "Equations (15) to (24), pp. 697-698"
+      lean: "Umeyama1988Challenge.isomorphic"
+      module: "Umeyama1988.Challenge"
+      status: "proved"
+      note: "the matrix of an isomorphism maximizes the trace, with the value n"
+    - source: "Section III-A, p. 698, after Equation (24)"
+      lean: "Umeyama1988Challenge.path_counterexample"
+      module: "Umeyama1988.Challenge"
+      status: "proved, a counterexample"
+      note: "a matrix that maximizes the trace need not be optimum: the path on four nodes (E4)"
+    - source: "Section III-A, p. 698, after Equation (24)"
+      lean: "Umeyama1988Challenge.method_correct"
+      module: "Umeyama1988.Challenge"
+      status: "proved, corrected"
+      note: "the conclusion holds exactly under a condition on the rows of |U_G| (E4)"
+    - source: "Section III-A, p. 698, and the abstract"
+      lean: "Umeyama1988Challenge.nearly_isomorphic"
+      module: "Umeyama1988.Challenge"
+      status: "proved, corrected"
+      note: "nearly isomorphic graphs, under the same condition (E5)"
+    - source: "Equation (42), p. 699"
+      lean: "Umeyama1988Challenge.equation42"
+      module: "Umeyama1988.Challenge"
+      status: "proved"
+      note: "the criterion J' is the sum of those of the two components"
+    - source: "Section IV-A, p. 699"
+      lean: "Umeyama1988Challenge.hermitianCriterion_eq"
+      module: "Umeyama1988.Challenge"
+      status: "proved, corrected"
+      note: "J' = J for all graphs; the paper says that their minimizers differ in general (E7)"
+    - source: "Section IV-A, p. 699"
+      lean: "Umeyama1988Challenge.directed_isomorphic"
+      module: "Umeyama1988.Challenge"
+      status: "proved"
+      note: "Equations (15) to (24) for directed graphs"
+    - source: "Section IV-A, p. 699"
+      lean: "Umeyama1988Challenge.directedCycle_counterexample"
+      module: "Umeyama1988.Challenge"
+      status: "proved, a counterexample"
+      note: "the same failure for directed graphs: the directed cycle on three nodes (E4)"
+    - source: "Section IV-A, p. 699"
+      lean: "Umeyama1988Challenge.directed_method_correct"
+      module: "Umeyama1988.Challenge"
+      status: "proved, corrected"
+      note: "the condition for directed graphs (E4)"
+    - source: "Section IV-A, p. 699, and the abstract"
+      lean: "Umeyama1988Challenge.directed_nearly_isomorphic"
+      module: "Umeyama1988.Challenge"
+      status: "proved, corrected"
+      note: "nearly isomorphic directed graphs, under the same condition (E5)"
+    - source: "Section III-A, p. 698"
+      lean: "Umeyama1988Challenge.assignment"
+      module: "Umeyama1988.Challenge"
+      status: "proved"
+      note: "the maximization of the trace is an assignment problem"
+    - source: "Papadimitriou and Steiglitz, cited on p. 698"
+      lean: "Umeyama1988Challenge.hungarian"
+      module: "Umeyama1988.Challenge"
+      status: "proved"
+      note: "one program solves the assignment problem in at most C n^3 steps"
+    - source: "Section III-B, p. 698"
+      lean: "Umeyama1988Challenge.example_undirected"
+      module: "Umeyama1988.Challenge"
+      status: "proved"
+      note: "the printed matching is the only result of the method and the only optimum"
+    - source: "Section IV-B, pp. 700-701"
+      lean: "Umeyama1988Challenge.example_directed"
+      module: "Umeyama1988.Challenge"
+      status: "proved"
+      note: "the same for the example of directed graphs"
