@@ -33,6 +33,17 @@ theorem exists_strictAnti_comp {α : Fin n → ℝ} (hα : Function.Injective α
   refine Antitone.strictAnti_of_injective (fun i j hij => ?_) (hα.comp (Equiv.injective _))
   exact neg_le_neg_iff.1 (h hij)
 
+/-- A Hermitian matrix whose eigenvalues are distinct has an eigendecomposition with the eigenvalues in
+decreasing order. -/
+theorem exists_isEigendecomposition_of_injective (hA : A.IsHermitian)
+    (hinj : Function.Injective hA.eigenvalues) :
+    ∃ (U : Matrix (Fin n) (Fin n) 𝕜) (α : Fin n → ℝ), IsEigendecomposition A U α := by
+  obtain ⟨σ, hσ⟩ := exists_strictAnti_comp hinj
+  obtain ⟨U, hU, hAU⟩ := hA.exists_unitary_diagonalization (α := hA.eigenvalues ∘ σ) (by
+    rw [hA.charpoly_eq]
+    exact (Equiv.prod_comp σ fun i => X - C (hA.eigenvalues i : 𝕜)).symm)
+  exact ⟨U, _, hU, hσ, hAU⟩
+
 /-- A Hermitian matrix with a cyclic vector has an eigendecomposition with distinct eigenvalues. -/
 theorem exists_isEigendecomposition_of_krylov (hA : A.IsHermitian) (h : (krylov A v).det ≠ 0) :
     ∃ (U : Matrix (Fin n) (Fin n) 𝕜) (α : Fin n → ℝ), IsEigendecomposition A U α := by
@@ -64,11 +75,7 @@ theorem exists_isEigendecomposition_of_krylov (hA : A.IsHermitian) (h : (krylov 
     · exact h h1
   have hinj : Function.Injective μ := fun i j hij =>
     det_vandermonde_ne_zero_iff.1 hdet (by simp [hij])
-  obtain ⟨σ, hσ⟩ := exists_strictAnti_comp hinj
-  obtain ⟨U, hU, hAU⟩ := hA.exists_unitary_diagonalization (α := μ ∘ σ) (by
-    rw [hA.charpoly_eq]
-    exact (Equiv.prod_comp σ fun i => X - C (μ i : 𝕜)).symm)
-  exact ⟨U, μ ∘ σ, hU, hσ, hAU⟩
+  exact exists_isEigendecomposition_of_injective hA hinj
 
 /-- A positive multiple of a matrix with distinct eigenvalues has distinct eigenvalues. -/
 theorem IsEigendecomposition.smul (h : IsEigendecomposition A U α) {t : ℝ} (ht : 0 < t) :

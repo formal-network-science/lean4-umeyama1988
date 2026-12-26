@@ -36,6 +36,65 @@ theorem eq_self_of_strictMono {f : Fin n → Fin n} (hf : StrictMono f) (k : Fin
   have := DFunLike.congr_fun (h (StrictMono.orderIsoOfSurjective f hf hs)) k
   simpa using this
 
+section Residual
+
+variable {B U X : Matrix (Fin n) (Fin n) 𝕜} {β μ : Fin n → ℝ} {ρ κ : ℝ}
+
+/-- The columns of `B X - X diag(μ)`, in the basis of the eigenvectors of `B`. -/
+theorem sum_sq_mul_norm_sq_le (hU : U ∈ unitaryGroup (Fin n) 𝕜)
+    (hB : B = U * diagonal (fun i => (β i : 𝕜)) * Uᴴ) {k : Fin n}
+    (hres : ∑ i, ‖(B * X - X * diagonal fun i => (μ i : 𝕜)) i k‖ ^ 2 ≤ ρ ^ 2) :
+    ∑ i, (β i - μ k) ^ 2 * ‖(Uᴴ * X) i k‖ ^ 2 ≤ ρ ^ 2 := by
+  have h1 : Uᴴ * (B * X - X * diagonal fun i => (μ i : 𝕜)) =
+      diagonal (fun i => (β i : 𝕜)) * (Uᴴ * X) - Uᴴ * X * diagonal fun i => (μ i : 𝕜) := by
+    rw [Matrix.mul_sub, ← Matrix.mul_assoc Uᴴ X]
+    congr 1
+    rw [hB, Matrix.mul_assoc U, Matrix.mul_assoc U, ← Matrix.mul_assoc Uᴴ,
+      ← star_eq_conjTranspose U, mem_unitaryGroup_iff'.1 hU, Matrix.one_mul, Matrix.mul_assoc]
+  refine le_trans (le_of_eq ?_) hres
+  rw [← sum_norm_sq_col_unitary_mul (Unitary.star_mem hU), star_eq_conjTranspose, h1]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  have h2 : (diagonal (fun i => (β i : 𝕜)) * (Uᴴ * X) - Uᴴ * X * diagonal fun i => (μ i : 𝕜)) i k =
+      ((β i - μ k : ℝ) : 𝕜) * (Uᴴ * X) i k := by
+    rw [Matrix.sub_apply, Matrix.diagonal_mul, Matrix.mul_diagonal]
+    push_cast
+    ring
+  rw [h2, norm_mul, mul_pow, RCLike.norm_ofReal, sq_abs]
+
+/-- A number `μₖ` with an approximate eigenvector is close to an eigenvalue. -/
+theorem exists_abs_sub_le (hU : U ∈ unitaryGroup (Fin n) 𝕜)
+    (hB : B = U * diagonal (fun i => (β i : 𝕜)) * Uᴴ) (hρ : 0 ≤ ρ) (hκ : κ ≤ 1 / 2) {k : Fin n}
+    (hres : ∑ i, ‖(B * X - X * diagonal fun i => (μ i : 𝕜)) i k‖ ^ 2 ≤ ρ ^ 2)
+    (hlen : |∑ i, ‖X i k‖ ^ 2 - 1| ≤ κ) : ∃ i, |β i - μ k| ≤ 2 * ρ := by
+  have hres' := sum_sq_mul_norm_sq_le hU hB hres
+  have hlen' : |∑ i, ‖(Uᴴ * X) i k‖ ^ 2 - 1| ≤ κ := by
+    rwa [← star_eq_conjTranspose, sum_norm_sq_col_unitary_mul (Unitary.star_mem hU)]
+  set W := Uᴴ * X
+  by_contra! hc
+  have h1 : (2 * ρ) ^ 2 * ∑ i, ‖W i k‖ ^ 2 ≤ ρ ^ 2 := by
+    rw [Finset.mul_sum]
+    refine (Finset.sum_le_sum fun i _ => ?_).trans hres'
+    refine mul_le_mul_of_nonneg_right ?_ (sq_nonneg _)
+    rw [← sq_abs (β i - μ k)]
+    exact pow_le_pow_left₀ (by positivity) (hc i).le 2
+  have h2 := abs_le.1 hlen'
+  have h3 : 1 / 2 ≤ ∑ i, ‖W i k‖ ^ 2 := by linarith [h2.1]
+  rcases hρ.eq_or_lt with h0 | h0
+  · subst h0
+    have h4 : ∀ i, W i k = 0 := fun i => by
+      have h5 := (Finset.sum_eq_zero_iff_of_nonneg fun i _ => by positivity).1
+        (le_antisymm (hres'.trans (by simp)) (by positivity)) i (Finset.mem_univ i)
+      have h6 := hc i
+      simp only [mul_zero, abs_pos] at h6
+      rcases mul_eq_zero.1 h5 with h7 | h7
+      · exact absurd (pow_eq_zero_iff two_ne_zero |>.1 h7) h6
+      · simpa using h7
+    simp [h4] at h3
+    linarith
+  · nlinarith [sq_pos_of_pos h0]
+
+end Residual
+
 /-- **Approximate eigenvectors.** Let `B` have the eigendecomposition `(U, β)`, let the numbers `μ` be
 decreasing and at a distance at least `g` from each other, let every column of `B X - X diag(μ)` have
 length at most `ρ`, with `4 ρ < g`, and let the squares of the lengths of the columns of `X` be within
@@ -49,54 +108,13 @@ theorem IsEigendecomposition.approx {B U X : Matrix (Fin n) (Fin n) 𝕜} {β μ
     (∀ k, |β k - μ k| ≤ 2 * ρ) ∧
       ∃ s : Fin n → 𝕜, (∀ k, ‖s k‖ = 1) ∧ ∀ j k, ‖U j k * s k - X j k‖ ≤ 3 * ρ / g + κ := by
   have hg0 : 0 < g := by linarith
-  have hU' : Uᴴ ∈ unitaryGroup (Fin n) 𝕜 := Unitary.star_mem hB.unitary
+  have hres' := fun k => sum_sq_mul_norm_sq_le hB.unitary hB.eq (hres k)
+  have hlen' : ∀ k, |∑ i, ‖(Uᴴ * X) i k‖ ^ 2 - 1| ≤ κ := fun k => by
+    rw [← star_eq_conjTranspose, sum_norm_sq_col_unitary_mul (Unitary.star_mem hB.unitary)]
+    exact hlen k
+  have hex := fun k => exists_abs_sub_le hB.unitary hB.eq hρ hκ (hres k) (hlen k)
   set W := Uᴴ * X with hW
   have hXW : X = U * W := by rw [hW, ← Matrix.mul_assoc, hB.mul_conjTranspose, Matrix.one_mul]
-  -- the residual in the basis of the eigenvectors
-  have hentry : ∀ i k, (Uᴴ * (B * X - X * diagonal fun i => (μ i : 𝕜))) i k =
-      ((β i - μ k : ℝ) : 𝕜) * W i k := fun i k => by
-    have h1 : Uᴴ * (B * X - X * diagonal fun i => (μ i : 𝕜)) =
-        diagonal (fun i => (β i : 𝕜)) * W - W * diagonal fun i => (μ i : 𝕜) := by
-      rw [Matrix.mul_sub, ← Matrix.mul_assoc Uᴴ X, ← hW]
-      congr 1
-      conv_lhs => rw [hB.eq]
-      rw [Matrix.mul_assoc U, Matrix.mul_assoc U, ← Matrix.mul_assoc Uᴴ, hB.conjTranspose_mul,
-        Matrix.one_mul, Matrix.mul_assoc]
-    rw [h1, Matrix.sub_apply, Matrix.diagonal_mul, Matrix.mul_diagonal]
-    push_cast
-    ring
-  have hres' : ∀ k, ∑ i, (β i - μ k) ^ 2 * ‖W i k‖ ^ 2 ≤ ρ ^ 2 := fun k => by
-    refine le_trans (le_of_eq ?_) (hres k)
-    rw [← sum_norm_sq_col_unitary_mul hU']
-    refine Finset.sum_congr rfl fun i _ => ?_
-    rw [hentry, norm_mul, mul_pow, RCLike.norm_ofReal, sq_abs]
-  have hlen' : ∀ k, |∑ i, ‖W i k‖ ^ 2 - 1| ≤ κ := fun k => by
-    rw [hW, sum_norm_sq_col_unitary_mul hU']
-    exact hlen k
-  -- every `μₖ` is close to an eigenvalue
-  have hex : ∀ k, ∃ i, |β i - μ k| ≤ 2 * ρ := fun k => by
-    by_contra! hc
-    have h1 : (2 * ρ) ^ 2 * ∑ i, ‖W i k‖ ^ 2 ≤ ρ ^ 2 := by
-      rw [Finset.mul_sum]
-      refine (Finset.sum_le_sum fun i _ => ?_).trans (hres' k)
-      refine mul_le_mul_of_nonneg_right ?_ (sq_nonneg _)
-      rw [← sq_abs (β i - μ k)]
-      exact pow_le_pow_left₀ (by positivity) (hc i).le 2
-    have h2 := abs_le.1 (hlen' k)
-    have h3 : 1 / 2 ≤ ∑ i, ‖W i k‖ ^ 2 := by linarith [h2.1]
-    rcases hρ.eq_or_lt with h0 | h0
-    · subst h0
-      have h4 : ∀ i, W i k = 0 := fun i => by
-        have h5 := (Finset.sum_eq_zero_iff_of_nonneg fun i _ => by positivity).1
-          (le_antisymm ((hres' k).trans (by simp)) (by positivity)) i (Finset.mem_univ i)
-        have h6 := hc i
-        simp only [mul_zero, abs_pos] at h6
-        rcases mul_eq_zero.1 h5 with h7 | h7
-        · exact absurd (pow_eq_zero_iff two_ne_zero |>.1 h7) h6
-        · simpa using h7
-      simp [h4] at h3
-      linarith
-    · nlinarith [sq_pos_of_pos h0]
   choose f hf using hex
   have hfmono : StrictMono f := fun k l hkl => by
     have h1 := hg k l hkl.ne

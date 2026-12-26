@@ -138,7 +138,7 @@ theorem perturbation_counterexample : âˆƒ G : WeightedGraph 4, G.IsUndirected âˆ
         have h3 := norm_apply_eq_of_eq_zero (isEigendecomposition_squareGraph he0 he1) hU h1 j k
         rw [Equiv.Perm.one_apply] at h3
         rw [h3]
-        fin_cases j <;> fin_cases k <;> simp <;> norm_num
+        fin_cases j <;> fin_cases k <;> simp
       exact isMethodOutput_of_rows hU hU' fun j k => by rw [h2, h2]
 
 end Umeyama1988

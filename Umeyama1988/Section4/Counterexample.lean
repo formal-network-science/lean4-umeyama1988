@@ -53,11 +53,11 @@ theorem directedCycle_counterexample : ∃ G : WeightedGraph 3, G.ArcsOnly ∧
       ext i k
       fin_cases k <;> fin_cases i <;>
         simp [krylov, pow_two, Matrix.mulVec, dotProduct, Fin.sum_univ_three, Matrix.mul_apply] <;>
-        ring_nf <;> simp [Complex.I_sq] <;> ring
+        ring_nf <;> simp [Complex.I_sq]
     rw [h1, det_fin_three]
     simp
     ring_nf
-    simp [Complex.I_sq]
+    simp
   · refine isMethodOutput_of_orbit hW hW' fun j => ⟨Equiv.addRight (Φ j - j), ?_, by simp⟩
     rw [← criterion_eq_matrixCriterion_hermitian, criterion_eq_zero_iff]
     intro i k
