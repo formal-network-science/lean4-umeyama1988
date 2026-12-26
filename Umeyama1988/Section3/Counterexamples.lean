@@ -101,7 +101,8 @@ theorem isEigendecomposition_squareGraph {e : ℝ} (he : 0 < e) (he1 : e < 1) :
 perturbation that makes the eigenvalues distinct that "small perturbations will not effect the result
 of matching". This is false of the matchings that the method returns: for the cycle `G` on four nodes
 and `H = G`, some matching `Φ` that is not optimum maximizes the trace after arbitrarily small
-perturbations that make the eigenvalues distinct. -/
+perturbations that make the eigenvalues distinct. Such a `Φ` is not optimum for the perturbed graphs
+either (`small_perturbations`): what fails for them is the condition of `method_correct`. -/
 theorem perturbation_counterexample : ∃ G : WeightedGraph 4, G.IsUndirected ∧ G.ArcsOnly ∧
     (∀ i j, G.weight i j = 0 ∨ G.weight i j = 1) ∧
     ∃ Φ : Equiv.Perm (Fin 4), ¬ IsOptimum G G Φ ∧ ∀ ε > 0, ∃ G' : WeightedGraph 4,

@@ -7,8 +7,8 @@ public import Mathlib.Basic.Real.Basic
 /-! # Linear functions on doubly stochastic matrices
 
 A linear function on the doubly stochastic matrices is at least its least value on the permutation
-matrices, by Birkhoff's theorem, and it attains that value at the identity only when the identity is
-the only permutation matrix that attains it. -/
+matrices, by Birkhoff's theorem. If the identity is the only permutation matrix that attains that
+value, then no other doubly stochastic matrix attains it. -/
 
 @[expose] public section
 
@@ -70,7 +70,7 @@ theorem eq_one_of_sum_mul_le_of_mem_doublyStochastic (hD : D ∈ doublyStochasti
 
 end Matrix
 
-/-- For two strictly decreasing sequences, `∑ᵢ (βᵢ - α_{σ(i)})²` is least when `σ` is the identity. -/
+/-- For two decreasing sequences, `∑ᵢ (βᵢ - α_{σ(i)})²` is least when `σ` is the identity. -/
 theorem sum_sub_sq_le_comp_perm {ι : Type*} [Fintype ι] [LinearOrder ι] {α β : ι → ℝ}
     (hα : Antitone α) (hβ : Antitone β) (σ : Equiv.Perm ι) :
     ∑ i, (α i - β i) ^ 2 ≤ ∑ i, (α (σ i) - β i) ^ 2 := by

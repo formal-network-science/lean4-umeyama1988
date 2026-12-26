@@ -49,7 +49,8 @@ theorem program_within {x : Matrix (Fin n) (Fin n) ℝ} (hn : 0 < n) (hs : s.Hol
 
 /-- **The Hungarian method** (`cited:hungarian`) solves the assignment problem in `O(n³)` steps: on a
 memory that holds a real matrix `x`, the program halts within `C n ^ 3` steps, and the array `p`
-then holds a permutation `σ` that makes the sum of the entries `x i (σ i)` largest. -/
+then holds a permutation `σ` that makes the sum of the entries `x i (σ i)` largest. The argument is
+primal-dual, with potentials on the rows and the columns and the least slack of each column. -/
 theorem hungarian : ∃ (P : Program) (C : ℕ), ∀ (n : ℕ) (x : Matrix (Fin n) (Fin n) ℝ) (s : Memory),
     0 < n → s.HoldsMatrix x → ∃ (t : ℕ) (s' : Memory) (σ : Equiv.Perm (Fin n)),
       Runs P s t s' ∧ t ≤ C * n ^ 3 ∧ (∀ i : Fin n, s'.natArray "p" i = σ i) ∧

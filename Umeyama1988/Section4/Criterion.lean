@@ -56,7 +56,8 @@ theorem hermitianCriterion_eq_matrixCriterion (G H : WeightedGraph n) (Φ : Equi
     hermitianCriterion G H Φ = matrixCriterion G.hermitian H.hermitian Φ :=
   norm_conj_permutationMatrix_sub_sq _ _ _
 
-/-- **Equation (42)** (`eq:42`): `J'(P) = ‖P A_GS Pᵀ - A_HS‖² + ‖P A_GN Pᵀ - A_HN‖²`. -/
+/-- **Equation (42)** (`eq:42`): `J'(P) = ‖P A_GS Pᵀ - A_HS‖² + ‖P A_GN Pᵀ - A_HN‖²`. Minimizing `J'` is
+minimizing this sum, and in general no permutation matrix minimizes both terms: `components_counterexample`. -/
 theorem equation42 (G H : WeightedGraph n) (Φ : Equiv.Perm (Fin n)) :
     hermitianCriterion G H Φ =
       ‖permutationMatrix ℝ Φ * symmetricPart G.adjacency * (permutationMatrix ℝ Φ)ᵀ -
@@ -73,7 +74,8 @@ theorem equation42 (G H : WeightedGraph n) (Φ : Equiv.Perm (Fin n)) :
 
 /-- **The two criteria** (`sec4:criteria`): the criterion `J'` of Equation (41) is the criterion `J` of
 Equation (2), because the symmetric and the skew-symmetric component of a matrix are orthogonal. The
-paper says that a permutation matrix that minimizes `J'` does not, in general, minimize `J`. -/
+paper says that a permutation matrix that minimizes `J'` "is not, in general, the optimum permutation
+matrix which minimizes `J(P)`". That is false: the two criteria are equal for all graphs. -/
 theorem hermitianCriterion_eq (G H : WeightedGraph n) (Φ : Equiv.Perm (Fin n)) :
     hermitianCriterion G H Φ = criterion G H Φ := by
   rw [equation42, norm_conj_permutationMatrix_sub_sq, norm_conj_permutationMatrix_sub_sq]

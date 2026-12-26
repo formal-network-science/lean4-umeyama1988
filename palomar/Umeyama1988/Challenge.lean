@@ -308,7 +308,8 @@ theorem theorem3 {C D WC WD : Matrix (Fin n) (Fin n) ℂ} {γ δ : Fin n → ℝ
     ∀ T ∈ unitaryGroup (Fin n) ℂ, ∑ i, (γ i - δ i) ^ 2 ≤ ‖T * C * Tᴴ - D‖ ^ 2 := by
   sorry
 
-/-- The unitary matrices that attain the minimum of Theorem 3 are the matrices `W_D S W_C*`. -/
+/-- The unitary matrices that attain the minimum of Theorem 3 are the matrices `W_D S W_C*`. The paper
+says that these attain it, and not that they are the only ones. -/
 theorem theorem3_minimizers {C D WC WD : Matrix (Fin n) (Fin n) ℂ} {γ δ : Fin n → ℝ}
     (hC : IsEigendecomposition C WC γ) (hD : IsEigendecomposition D WD δ)
     {T : Matrix (Fin n) (Fin n) ℂ} (hT : T ∈ unitaryGroup (Fin n) ℂ) :
@@ -373,8 +374,9 @@ theorem equation42 (G H : WeightedGraph n) (Φ : Equiv.Perm (Fin n)) :
         skewPart H.adjacency‖ ^ 2 := by
   sorry
 
-/-- The criterion `J'` of Equation (41) is the criterion `J` of Equation (2). The paper says that a
-permutation matrix that minimizes `J'` does not, in general, minimize `J`. -/
+/-- The criterion `J'` of Equation (41) is the criterion `J` of Equation (2), for all graphs. The paper
+says that a permutation matrix that minimizes `J'` does not, in general, minimize `J`, which is
+false. -/
 theorem hermitianCriterion_eq (G H : WeightedGraph n) (Φ : Equiv.Perm (Fin n)) :
     hermitianCriterion G H Φ = criterion G H Φ := by
   sorry

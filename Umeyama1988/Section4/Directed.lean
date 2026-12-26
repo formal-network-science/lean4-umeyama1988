@@ -31,8 +31,8 @@ theorem theorem3 (hC : IsEigendecomposition C WC γ) (hD : IsEigendecomposition 
   ⟨fun _ hs => ⟨hC.minimizer_mem hD hs, hC.norm_minimizer_conj_sub_sq hD hs⟩,
     fun _ hT => hC.le_norm_conj_sub_sq hD hT⟩
 
-/-- The unitary matrices that attain the minimum of Theorem 3 (`thm:3-minimizers`) are the matrices
-`W_D S W_C*`. -/
+/-- **The minimizers of Theorem 3** (`thm:3-minimizers`): the unitary matrices that attain the minimum
+are the matrices `W_D S W_C*`. The paper says that these attain it, and not that they are the only ones. -/
 theorem theorem3_minimizers (hC : IsEigendecomposition C WC γ) (hD : IsEigendecomposition D WD δ)
     {T : Matrix (Fin n) (Fin n) ℂ} (hT : T ∈ unitaryGroup (Fin n) ℂ) :
     (∀ R ∈ unitaryGroup (Fin n) ℂ, ‖T * C * Tᴴ - D‖ ^ 2 ≤ ‖R * C * Rᴴ - D‖ ^ 2) ↔
@@ -46,6 +46,39 @@ theorem theorem3_minimizers (hC : IsEigendecomposition C WC γ) (hD : IsEigendec
   · rintro ⟨s, hs, rfl⟩ R hR
     rw [((theorem3 hC hD).1 s hs).2]
     exact (theorem3 hC hD).2 R hR
+
+/-- **Multiple eigenvalues** (`sec4:multiple-roots`), for directed graphs: arbitrarily close to a graph
+`G` there is a graph `G'` such that `E_{G'}` has distinct eigenvalues. Only weights of arcs change. -/
+theorem directed_multiple_eigenvalues (G : WeightedGraph n) {ε : ℝ} (hε : 0 < ε) :
+    ∃ G' : WeightedGraph n, (∀ i, G'.weight i i = G.weight i i) ∧
+      (∀ i j, |G'.weight i j - G.weight i j| < ε) ∧
+      ∃ W γ, IsEigendecomposition G'.hermitian W γ := by
+  obtain ⟨ε', hε', h⟩ := exists_isEigendecomposition_add_pathMatrix (isHermitian_hermitian G)
+  set t := min ε ε' / 2 with ht
+  have ht0 : 0 < t := by positivity
+  have hm := lt_min hε hε'
+  have htε : t < ε := by linarith [min_le_left ε ε']
+  have htε' : t < ε' := by linarith [min_le_right ε ε']
+  have hp : ∀ i j, 0 ≤ pathMatrix ℝ n i j ∧ pathMatrix ℝ n i j ≤ 1 := fun i j => by
+    simp only [pathMatrix, Matrix.of_apply]
+    split_ifs <;> norm_num
+  refine ⟨⟨fun i j => G.weight i j + t * pathMatrix ℝ n i j, fun i j =>
+    add_nonneg (G.nonneg i j) (mul_nonneg ht0.le (hp i j).1)⟩, fun i => by simp [pathMatrix],
+    fun i j => ?_, ?_⟩
+  · simp only [add_sub_cancel_left]
+    rw [abs_of_nonneg (mul_nonneg ht0.le (hp i j).1)]
+    nlinarith [hp i j]
+  · obtain ⟨W, γ, hW⟩ := h t ht0 htε'
+    refine ⟨W, γ, ?_⟩
+    convert hW using 1
+    ext i j
+    rw [Matrix.add_apply, hermitian_apply, hermitian_apply]
+    have hs : pathMatrix ℝ n j i = pathMatrix ℝ n i j := by simp [pathMatrix, or_comm]
+    have hc : pathMatrix ℂ n i j = ((pathMatrix ℝ n i j : ℝ) : ℂ) := by
+      simp only [pathMatrix, Matrix.of_apply]
+      split_ifs <;> simp
+    simp [symmetricPart, skewPart, WeightedGraph.adjacency, hs, hc]
+    ring
 
 /-- **Equations (15) to (24) for directed graphs** (`sec4:isomorphic`). -/
 theorem directed_isomorphic (hG : IsEigendecomposition G.hermitian WG γ)

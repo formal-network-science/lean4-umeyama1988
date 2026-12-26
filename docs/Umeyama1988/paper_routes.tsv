@@ -17,15 +17,16 @@ sec3:multiple-roots	claim	0
 sec3:small-perturbations	claim	0
 sec3:small-perturbations-counterexample	claim	0
 cited:hoffman-wielandt	cited	0
-thm:1	theorem	1	cited:hoffman-wielandt
+thm:1	theorem	0	cited:hoffman-wielandt
 eq:9	equation	1	thm:1
-eq:10	equation	0
+eq:10	equation	1
 thm:2	theorem	1	eq:9,eq:10
 eq:11	equation	1	thm:2
 eq:15	equation	1	eq:4
 eq:16	equation	1	eq:15
-eq:20	equation	0
-eq:21	equation	0
+eq:18	equation	1
+eq:20	equation	1	eq:18
+eq:21	equation	1
 eq:22	equation	1	eq:21
 eq:23	equation	1	eq:16
 eq:24	equation	1	eq:20,eq:22,eq:23
@@ -47,11 +48,13 @@ eq:32	equation	0
 ex:undirected	claim	0
 # IV-A. Directed graphs (p. 699). The paper refers to the arguments of Section III-A.
 eq:33	equation	0
-eq:37	equation	0
-eq:42	equation	0
+eq:37	equation	1
+eq:42	equation	1
+sec4:components-counterexample	claim	0
 sec4:criteria	claim	0
 thm:3	theorem	1	eq:9,eq:10
-thm:3-minimizers	claim	1	thm:3
+thm:3-minimizers	claim	0
+sec4:multiple-roots	claim	0
 sec4:isomorphic	claim	1	eq:16,eq:24,sec3:maximizes
 sec4:method	claim	1	sec3:maximizes
 sec4:method-counterexample	claim	0
@@ -67,5 +70,5 @@ eq:56	equation	0
 eq:57	equation	0
 ex:directed	claim	0
 # V. Experiments (p. 701)
-eq:58	equation	0
+eq:58	equation	1
 sec5:hill-climbing	claim	0

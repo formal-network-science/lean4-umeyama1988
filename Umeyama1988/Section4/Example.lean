@@ -63,17 +63,17 @@ def nuH : Fin 4 → ℤ := ![5689492228458, -352099583319, -1391624683712, -3945
 
 /-- The real parts of the approximate eigenvectors of `E_G`, times `10¹²`. -/
 def reG : Matrix (Fin 4) (Fin 4) ℤ :=
-  !![380370186575, 188533395594, 30221963695, 704246391271;
-    398698776143, -49382447052, -264193334292, -108598584785;
-    498935048828, 170183345976, -230815450745, -457297148257;
-    408338582068, -493706774514, 758216743349, -120915645384]
+  !![379400276885, 188533395594, 30221963695, 704246391271;
+    398332702266, -49382447052, -264193334292, -108598584785;
+    498710339501, 170183345976, -230815450745, -457297148257;
+    408337765391, -493706774514, 758216743349, -120915645384]
 
 /-- The imaginary parts of the approximate eigenvectors of `E_G`, times `10¹²`. -/
 def imG : Matrix (Fin 4) (Fin 4) ℤ :=
-  !![484574797734, 247967013228, -117536432504, -113058153130;
-    182638361846, -612036795323, -432734993642, 402248063456;
-    111855803138, 503220730637, 316300055548, 306457896160;
-    0, 0, 0, 0]
+  !![485334568451, 247967013228, -117536432504, -113058153130;
+    183435393590, -612036795323, -432734993642, 402248063456;
+    112853448859, 503220730637, 316300055548, 306457896160;
+    816676620, 0, 0, 0]
 
 /-- The approximate absolute values of the components of the eigenvectors of `E_G`, times `10¹²`. -/
 def modG : Matrix (Fin 4) (Fin 4) ℤ :=
@@ -84,17 +84,17 @@ def modG : Matrix (Fin 4) (Fin 4) ℤ :=
 
 /-- The real parts of the approximate eigenvectors of `E_H`, times `10¹²`. -/
 def reH : Matrix (Fin 4) (Fin 4) ℤ :=
-  !![450765257920, -254279115814, 393920196389, -429982723759;
-    449643045563, -699658131197, -188004775406, 489835838120;
-    446794016022, 267451619092, -713653209946, -203768790545;
-    495124310186, 581906068590, 378976169722, 522124800774]
+  !![450765257920, -254279115814, 393920196389, -428996660588;
+    449643045563, -699658131197, -188004775406, 489625281235;
+    446794016022, 267451619092, -713653209946, -203596309280;
+    495124310186, 581906068590, 378976169722, 522123756525]
 
 /-- The imaginary parts of the approximate eigenvectors of `E_H`, times `10¹²`. -/
 def imH : Matrix (Fin 4) (Fin 4) ℤ :=
-  !![370513209018, 72810602972, 82803772646, -492601931515;
-    -112078852447, 54052062366, -80936554400, 104788676366;
-    -4138999377, -165688201578, 378351756194, -86036920866;
-    0, 0, 0, 0]
+  !![370513209018, 72810602972, 82803772646, -493460911185;
+    -112078852447, 54052062366, -80936554400, 105768137812;
+    -4138999377, -165688201578, 378351756194, -86444286102;
+    0, 0, 0, 1044248905]
 
 /-- The approximate absolute values of the components of the eigenvectors of `E_H`, times `10¹²`. -/
 def modH : Matrix (Fin 4) (Fin 4) ℤ :=
@@ -148,26 +148,26 @@ theorem exists_complex_table_of_certificate {A : Matrix (Fin 4) (Fin 4) ℂ} {μ
     · linarith [abs_sub_le (U j k * s k).re (X j k : ℝ) (S j k)]
     · linarith [abs_sub_le (U j k * s k).im (Y j k : ℝ) (T j k)]
 
-/-- **Equation (52)** (`eq:52`): the eigendecomposition of `E_G`, to the printed decimals. The imaginary
-part of the entry `(1, 1)` of `W_G` is printed `0.49`; it is `0.4845…`. -/
+/-- **Equation (52)** (`eq:52`): the eigendecomposition of `E_G`, to the printed decimals. An
+eigenvector is determined up to a factor of absolute value `1`, and the printed table determines the
+factors up to its precision. -/
 theorem equation52 (hG : ∀ i j, G.adjacency i j = exampleBG i j) :
     ∃ W γ, IsEigendecomposition G.hermitian W γ ∧
       (∀ k, |γ k - ((![4.76, 0.11, -1.34, -3.54] k : ℚ) : ℝ)| ≤ 5 / 10 ^ 3) ∧
       ∀ j k, |(W j k).re - ((!![0.38, 0.19, 0.03, 0.70; 0.40, -0.05, -0.26, -0.11;
           0.50, 0.17, -0.23, -0.46; 0.41, -0.49, 0.76, -0.12] j k : ℚ) : ℝ)| ≤ 5 / 10 ^ 3 ∧
-        |(W j k).im - ((!![0.48, 0.25, -0.12, -0.11; 0.18, -0.61, -0.43, 0.40;
+        |(W j k).im - ((!![0.49, 0.25, -0.12, -0.11; 0.18, -0.61, -0.43, 0.40;
           0.11, 0.50, 0.32, 0.31; 0, 0, 0, 0] j k : ℚ) : ℝ)| ≤ 5 / 10 ^ 3 :=
   exists_complex_table_of_certificate (certificate_exampleBG hG) (by decide +kernel)
     (by decide +kernel) (by decide +kernel)
 
-/-- **Equation (53)** (`eq:53`): the eigendecomposition of `E_H`, to the printed decimals. The imaginary
-part of the entry `(2, 4)` of `W_H` is printed `0.11`; it is `0.1047…`. -/
+/-- **Equation (53)** (`eq:53`): the eigendecomposition of `E_H`, to the printed decimals. -/
 theorem equation53 (hH : ∀ i j, H.adjacency i j = exampleBH i j) :
     ∃ W δ, IsEigendecomposition H.hermitian W δ ∧
       (∀ k, |δ k - ((![5.69, -0.35, -1.39, -3.95] k : ℚ) : ℝ)| ≤ 5 / 10 ^ 3) ∧
       ∀ j k, |(W j k).re - ((!![0.45, -0.25, 0.39, -0.43; 0.45, -0.70, -0.19, 0.49;
           0.45, 0.27, -0.71, -0.20; 0.50, 0.58, 0.38, 0.52] j k : ℚ) : ℝ)| ≤ 5 / 10 ^ 3 ∧
-        |(W j k).im - ((!![0.37, 0.07, 0.08, -0.49; -0.11, 0.05, -0.08, 0.10;
+        |(W j k).im - ((!![0.37, 0.07, 0.08, -0.49; -0.11, 0.05, -0.08, 0.11;
           0, -0.17, 0.38, -0.09; 0, 0, 0, 0] j k : ℚ) : ℝ)| ≤ 5 / 10 ^ 3 :=
   exists_complex_table_of_certificate (certificate_exampleBH hH) (by decide +kernel)
     (by decide +kernel) (by decide +kernel)

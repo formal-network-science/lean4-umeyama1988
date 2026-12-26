@@ -7,9 +7,10 @@ public import Mathlib.Data.Fin.Tuple.Sort
 /-! # Matrices with distinct eigenvalues
 
 A Hermitian matrix `A` with a cyclic vector `v`, that is, such that `v, A v, …, Aⁿ⁻¹ v` are linearly
-independent, has distinct eigenvalues, and so an eigendecomposition as the paper assumes. The path is
-the example that the counterexamples and the perturbation of Section III-A use: its first node is a
-cyclic vector of its adjacency matrix, and of every matrix close to a large multiple of it. -/
+independent, has distinct eigenvalues, and so an eigendecomposition as the paper assumes. The path on
+`n` nodes, which `path_counterexample` and the perturbations of Sections III-A and IV-A use, is an
+example: its first node is a cyclic vector of its adjacency matrix, and of every matrix close to a large
+multiple of it. -/
 
 @[expose] public section
 

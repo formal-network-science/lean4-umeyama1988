@@ -91,12 +91,23 @@ theorem equation16 (hA : IsEigendecomposition A UA α) (hB : IsEigendecompositio
 
 end IsEigendecomposition
 
-/-- **Equations (18) to (20)** (`eq:20`): `|tr(Pᵀ U_H S U_G*)| ≤ tr(Pᵀ Ū_H Ū_Gᵀ)`. -/
+/-- **Equation (18)** (`eq:18`): `tr(Pᵀ U_H S U_G*) = ∑ⱼ ∑ₖ s_k U_H(Φ(j), k) U_G(j, k)*`. The paper's `π` is the
+inverse of `Φ`. -/
+theorem equation18 (Φ : Equiv.Perm (Fin n)) :
+    trace ((permutationMatrix 𝕜 Φ)ᵀ * (UB * diagonal s * UAᴴ)) =
+      ∑ j, ∑ k, s k * (UB (Φ j) k * star (UA j k)) := by
+  rw [trace_transpose_permutationMatrix_mul]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  rw [Matrix.mul_apply]
+  refine Finset.sum_congr rfl fun k _ => ?_
+  rw [Matrix.mul_diagonal, conjTranspose_apply]
+  ring
+
+/-- **Equations (19) and (20)** (`eq:20`): `|tr(Pᵀ U_H S U_G*)| ≤ tr(Pᵀ Ū_H Ū_Gᵀ)`. -/
 theorem equation20 (hs : ∀ i, ‖s i‖ = 1) (Φ : Equiv.Perm (Fin n)) :
     ‖trace ((permutationMatrix 𝕜 Φ)ᵀ * (UB * diagonal s * UAᴴ))‖ ≤ matchingTrace UA UB Φ := by
-  rw [trace_transpose_permutationMatrix_mul, matchingTrace_eq]
+  rw [equation18, matchingTrace_eq]
   refine (norm_sum_le _ _).trans (Finset.sum_le_sum fun j _ => ?_)
-  rw [Matrix.mul_apply]
   refine (norm_sum_le _ _).trans (Finset.sum_le_sum fun k _ => ?_)
   simp [hs k]
 
