@@ -8,7 +8,7 @@ problem, which "can be solved by the Hungarian method, running in O(n³) time".
 
 ## The statement
 
-The book was not read. The statement, `hungarian` in [`Basic.lean`](Basic.lean), is the one the paper
+The book was not read. The statement, [`hungarian`](../../../palomar/Umeyama1988/Challenge.lean#L434) in [`Basic.lean`](Basic.lean), is the one the paper
 gives: there are a program `P` and a constant `C` such that, for every `n > 0` and every real matrix `x` of
 size `n`, the program `P`, started on a memory that holds `n` and `x`, halts within `C n³` steps, and its
 array `p` then holds a permutation `σ` for which the sum of the entries `x i (σ i)` is largest.

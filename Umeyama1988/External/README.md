@@ -2,12 +2,12 @@
 
 One directory per source, `Umeyama1988/External/<Source>/`, with modules
 `Umeyama1988.External.<Source>.…`,
-declarations in the namespace `External.<Source>`, and a `README.md` giving the source, the
+declarations in the namespace `External.<Source>`, and a [`README.md`](README.md) giving the source, the
 statement, and how the paper uses it. Each result is stated in its source's terms and proved
-(formalize-math-paper, Phase 5). These modules import Mathlib, `Umeyama1988/Basic/` and the libraries
+(formalize-math-paper, Phase 5). These modules import Mathlib, [`Umeyama1988/Basic/`](../Basic) and the libraries
 this repository requires, not the paper's library. The exception is the machine on which running times are
-counted: it is defined with the paper's definitions (`Umeyama1988/Defs.lean`), and its logic is in
-`Umeyama1988/Machine/`.
+counted: it is defined with the paper's definitions ([`Umeyama1988/Defs.lean`](../Defs.lean)), and its logic is in
+[`Umeyama1988/Machine/`](../Machine).
 
 | Source | Result | Argument |
 | --- | --- | --- |
