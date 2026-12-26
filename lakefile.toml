@@ -1,0 +1,47 @@
+name = "Umeyama1988"
+version = "0.1.0"
+keywords = ["math", "network-science"]
+description = "A Lean 4 formalization of Umeyama 1988, An eigendecomposition approach to weighted graph matching problems"
+defaultTargets = ["Umeyama1988", "Palomar"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+maxSynthPendingDepth = 3
+
+# The root of the collection: the shared library of network science.
+[[require]]
+name = "NetworkScience"
+git = "https://github.com/formal-network-science/lean4-netsci"
+rev = "ac8322235ac11cc6cc045a5c32536273ccbc33b8"
+
+# The hub of this paper: Network alignment and comparison.
+[[require]]
+name = "NetSciAlignment"
+git = "https://github.com/formal-network-science/lean4-netsci-alignment"
+rev = "931eb09fd448939b878375c5be4de80847c4ee29"
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.0-rc1"
+
+# Every module of the project is in Umeyama1988/, but its Challenge and its Solution, which are in
+# palomar/ (lean4-netsci, docs/CONVENTIONS.md, Sections 2 and 3). Lake fails on a glob whose
+# directory, or a root whose file, does not exist.
+
+# The paper's library, in the namespace Umeyama1988: general mathematics in Umeyama1988/Basic/, the
+# results the paper cites in Umeyama1988/External/, the definitions of the Challenge in
+# Umeyama1988/Defs.lean, and the paper's sections.
+[[lean_lib]]
+name = "Umeyama1988"
+globs = ["Umeyama1988.+"]
+
+# The paper's Challenge and Solution, the modules Umeyama1988.Challenge and Umeyama1988.Solution of
+# the source directory palomar/ (Comparator: palomar/Umeyama1988/comparator.json). Declared last:
+# Lake gives a module to the last library whose patterns match it, and the glob above matches
+# these names when the paper's name is the root.
+[[lean_lib]]
+name = "Palomar"
+srcDir = "palomar"
+roots = ["Umeyama1988.Challenge", "Umeyama1988.Solution"]
